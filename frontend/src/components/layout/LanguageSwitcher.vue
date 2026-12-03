@@ -2,7 +2,7 @@
 import { RouterLink, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { activeSection } from '@/composables/useActiveSection'
-import { languageTags, supportedLocales } from '@/i18n/locale'
+import { languageTags, localeParams, supportedLocales } from '@/i18n/locale'
 
 const route = useRoute()
 const { t, locale } = useI18n()
@@ -11,7 +11,7 @@ const languageNames = { en: 'English', sr: 'Srpski' }
 function languageRoute(language) {
   return {
     name: activeSection.value,
-    params: { ...route.params, locale: language },
+    params: { ...route.params, ...localeParams(language) },
     query: route.query,
     hash: route.hash,
   }

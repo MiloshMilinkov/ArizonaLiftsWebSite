@@ -1,3 +1,5 @@
+import { localePath } from '../i18n/locale.js'
+
 export function normalizeOrigin(value) {
   const url = new URL(value)
   if (
@@ -13,15 +15,15 @@ export function normalizeOrigin(value) {
 }
 
 export function pageMetadata(origin, locale, messages) {
-  const language = locale === 'sr' ? 'sr' : 'en'
+  const language = locale === 'en' ? 'en' : 'sr'
   return {
     title: messages.home,
     description: messages.description,
-    canonical: origin + '/' + language,
+    canonical: origin + localePath(language),
     alternates: [
-      { language: 'en', href: origin + '/en' },
-      { language: 'sr', href: origin + '/sr' },
-      // The bare origin picks a language from the visitor's browser.
+      { language: 'en', href: origin + localePath('en') },
+      { language: 'sr', href: origin + localePath('sr') },
+      // The bare origin is the Serbian default.
       { language: 'x-default', href: origin + '/' },
     ],
   }
@@ -49,8 +51,8 @@ export function sitemapXml(origin) {
   return (
     '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    ['en', 'sr']
-      .map((locale) => '  <url><loc>' + origin + '/' + locale + '</loc></url>')
+    ['sr', 'en']
+      .map((locale) => '  <url><loc>' + origin + localePath(locale) + '</loc></url>')
       .join('\n') +
     '\n</urlset>\n'
   )

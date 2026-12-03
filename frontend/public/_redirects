@@ -1,2 +1,5 @@
 # Cloudflare Pages native SPA fallback serves application routes.
 # Domain redirects are configured in account-level Bulk Redirects; see docs/SEO.md.
+# Serbian is the default at the bare URLs; /sr links from before move there permanently.
+/sr    /         301
+/sr/*  /:splat   301

@@ -1,6 +1,7 @@
 <script setup>
 import { Dumbbell, UserRound } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
+import { localeParams } from '@/i18n/locale'
 const { t, locale } = useI18n()
 import HeroSlideshow from './HeroSlideshow.vue'
 </script>
@@ -17,12 +18,12 @@ import HeroSlideshow from './HeroSlideshow.vue'
       </p>
       <RouterLink
         class="button primary hero-program-cta"
-        :to="{ name: 'programs', params: { locale } }"
+        :to="{ name: 'programs', params: localeParams(locale) }"
         >{{ t('hero.program') }}
         <Dumbbell class="ui-icon" aria-hidden="true" focusable="false" /></RouterLink
       ><RouterLink
         class="text-link"
-        :to="{ name: 'home', params: { locale }, hash: '#about-kristina' }"
+        :to="{ name: 'home', params: localeParams(locale), hash: '#about-kristina' }"
         >{{ t('hero.about') }} <UserRound class="ui-icon" aria-hidden="true" focusable="false"
       /></RouterLink>
     </div>

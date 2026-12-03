@@ -33,7 +33,7 @@ Edit content/en.json and content/sr.json for the trainer profile and mentorship 
 
 Keep program IDs and type fields identical across languages: online contains Basic and Premium, personal contains the 1:1 offering. Basic contains eleven benefits; Premium adds nutrition-habit guidance and a monthly 30-minute video consultation. Prices are intentionally omitted.
 
-URLs use /en and /sr with optional /programs. Explicit locale URLs win over saved preferences, then browser language, then English. Serbian uses Latin script. Unknown content locales fall back to English. Adding a language requires content, UI translations, locale registration, route support, and a language-switch option.
+Serbian is the default and lives at the bare URLs (/, /programs, /transformations); English lives under /en. Old /sr URLs redirect permanently to the bare ones (`public/_redirects` and the router). The URL alone decides the language. Serbian uses Latin script. Unknown content locales fall back to English. Adding a language requires content, UI translations, locale registration, route support, and a language-switch option.
 
 ## Slideshow and contact
 

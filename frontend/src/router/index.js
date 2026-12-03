@@ -3,47 +3,34 @@ import { createRouter, createWebHistory } from 'vue-router'
 import i18n from '@/i18n'
 import { siteOrigin } from '@/config/seo'
 import JourneyView from '@/views/JourneyView.vue'
-import { browserLocale, languageTags, rememberLocale } from '@/i18n/locale'
+import { languageTags, routeLocale } from '@/i18n/locale'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
-      path: '/',
+      // Serbian moved from /sr to the bare URLs; keep old links working.
+      path: '/sr/:section(programs|transformations)?',
       redirect: (to) => ({
-        name: 'home',
-        params: { locale: browserLocale() },
+        path: '/' + (to.params.section || ''),
         query: to.query,
         hash: to.hash,
       }),
     },
     {
-      path: '/programs',
-      redirect: (to) => ({
-        name: 'programs',
-        params: { locale: browserLocale() },
-        query: to.query,
-        hash: to.hash,
-      }),
-    },
-    {
-      path: '/:locale(en|sr)',
+      path: '/:locale(en)?',
       name: 'home',
       component: JourneyView,
       meta: { titleKey: 'meta.home' },
     },
     {
-      path: '/:locale(en|sr)/programs',
+      path: '/:locale(en)?/programs',
       name: 'programs',
       component: JourneyView,
       meta: { titleKey: 'meta.programs' },
     },
     {
-      path: '/transformations',
-      redirect: () => ({ name: 'transformations', params: { locale: browserLocale() } }),
-    },
-    {
-      path: '/:locale(en|sr)/transformations',
+      path: '/:locale(en)?/transformations',
       name: 'transformations',
       component: JourneyView,
       meta: { titleKey: 'meta.transformations' },
@@ -52,7 +39,7 @@ const router = createRouter({
   ],
   scrollBehavior(to, from, savedPosition) {
     if (savedPosition) return savedPosition
-    if (from.name && to.params.locale !== from.params.locale) return false
+    if (from.name && routeLocale(to.params) !== routeLocale(from.params)) return false
     // Wait until the initial app mount has rendered the shared sections.
     return new Promise((resolve) =>
       requestAnimationFrame(() =>
@@ -76,10 +63,9 @@ const router = createRouter({
 })
 
 router.afterEach((to, from, failure) => {
-  if (failure || !languageTags[to.params.locale]) return
-  const locale = to.params.locale
+  if (failure) return
+  const locale = routeLocale(to.params)
   i18n.global.locale.value = locale
-  rememberLocale(locale)
   document.documentElement.lang = languageTags[locale]
   applyMetadata(
     pageMetadata(siteOrigin, locale, {

@@ -44,6 +44,8 @@ Updating a post: change its entry, add `public/images/social/ig-<id>.webp` or `t
 
 - `index.html` holds static Open Graph tags (share image `public/og-image.jpg`, 1200x630) and JSON-LD (WebSite + Person with `sameAs` to the social profiles). Crawlers for link previews don't run JS, so these stay in English for both languages.
 - `src/seo/metadata.js` sets title, description, canonical and hreflang (en, sr, x-default) at runtime. The sitemap and robots.txt are emitted by `build/seo.js`.
+- URLs: Serbian is the default at the bare paths (`/`, `/programs`, `/transformations`), English under `/en`. Old `/sr/*` URLs 301 to the bare paths (`public/_redirects` + router). Build links with `localeParams(locale)` from `src/i18n/locale.js`, never `params: { locale }`. The URL alone picks the language (no browser detection): auto-redirecting `/` made Google flag `/en` as a duplicate.
+- Run Prettier only on the files you changed: `npx prettier --write src` on Windows rewrites CRLF line endings in every untouched file.
 
 ## CI
 

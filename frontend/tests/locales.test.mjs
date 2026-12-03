@@ -3,7 +3,6 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
-import { preferredLocale, localeStorageKey } from '../src/i18n/locale.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const en = JSON.parse(readFileSync(join(root, 'src/locales/en.json'), 'utf8'))
@@ -24,30 +23,6 @@ test('both locales contain identical nonempty message keys', () => {
   )
   for (const [, value] of [...flatten(en), ...flatten(sr)])
     assert.ok(typeof value === 'string' && value.trim())
-})
-test('saved choice takes precedence over browser language', () => {
-  assert.equal(
-    preferredLocale({ getItem: (key) => (key === localeStorageKey ? 'en' : null) }, ['sr-RS']),
-    'en',
-  )
-})
-test('detect Serbian variants, ignore unknown preferences, and fall back to English', () => {
-  assert.equal(preferredLocale(null, ['sr-Latn-RS']), 'sr')
-  assert.equal(preferredLocale({ getItem: () => 'fr' }, ['sr-Cyrl']), 'sr')
-  assert.equal(preferredLocale(null, ['fr-FR']), 'en')
-})
-test('blocked storage never prevents language detection', () => {
-  assert.equal(
-    preferredLocale(
-      {
-        getItem() {
-          throw new Error('blocked')
-        },
-      },
-      ['sr'],
-    ),
-    'sr',
-  )
 })
 test('every literal UI translation key exists and Vue tags remain valid', () => {
   const keys = new Set(flatten(en).map(([key]) => key))

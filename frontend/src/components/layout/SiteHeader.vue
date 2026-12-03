@@ -1,6 +1,7 @@
 <script setup>
 import { MessageCircle } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
+import { localeParams } from '@/i18n/locale'
 const { t, locale } = useI18n()
 import { onMounted, onBeforeUnmount, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
@@ -51,7 +52,7 @@ watch(
       <RouterLink
         v-for="section in ['home', 'programs', 'transformations']"
         :key="section"
-        :to="{ name: section, params: { locale } }"
+        :to="{ name: section, params: localeParams(locale) }"
         custom
         v-slot="{ href, navigate }"
       >

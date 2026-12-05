@@ -14,14 +14,14 @@
     "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
-    "@lucide/vue": "^1.42.0",
-    "vue": "^3.5.0",
-    "vue-i18n": "^11.4.23",
-    "vue-router": "^4.5.0"
+    "@lucide/vue": "^1.87.0",
+    "vue": "^3.5.47",
+    "vue-i18n": "^11.4.25",
+    "vue-router": "^4.6.5"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^6.0.0",
-    "prettier": "^3.9.6",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "prettier": "^3.10.2",
     "vite": "^7.3.8"
   }
 }

@@ -1,21 +1,21 @@
-// Latest posts shown in the home page "Latest from Arizona Lifts" section, newest first.
-// Keep three of each. For every post:
+// Best-received posts of the year shown in the home page social section, most viewed first.
+// Keep three of each, and never the same video on both platforms. For every post:
 // - id: Instagram code after /p/ or /reel/ in the post URL, or TikTok number after /video/.
 // - date: publish date (YYYY-MM-DD).
 // - caption: one or two short sentences from the post, without hashtags (shown as page text).
-// - poster: add public/images/social/ig-<id>.webp or tt-<id>.webp (540x960, cover frame).
+// - poster: add public/images/social/ig-<id>.webp or tt-<id>.webp (540x960; check the headline isn't cropped).
+// Picked 2026-12-06 from views visible logged out (September to December 2026).
 export const instagramPosts = Object.freeze([
   {
-    id: 'Dfg7Q04ALaf',
-    date: '2026-11-09',
-    caption:
-      'Hodajući iskorak, da ili ne za rast gluteusa? Pogledaj video do kraja da čuješ šta ja mislim o tome.',
+    id: 'Dd_gb1-gO3o',
+    date: '2026-10-02',
+    caption: 'Komentariši „TRENING” i šaljem ti besplatan primer treninga za gornji deo tela.',
   },
   {
-    id: 'DfZk9IsArrh',
-    date: '2026-11-06',
+    id: 'DeJXa5Fg7ch',
+    date: '2026-10-06',
     caption:
-      'Proteinske palačinke koje savršeno vajbuju za ovaj period godine, a uz to podržavaju tvoje fitness ciljeve.',
+      'Brzi trening za stomak: 4 vežbe po 10 ponavljanja, 2–3 kruga uz kratku pauzu između krugova.',
   },
   {
     id: 'Dehcm3RA0iK',
@@ -27,21 +27,22 @@ export const instagramPosts = Object.freeze([
 
 export const tiktokVideos = Object.freeze([
   {
-    id: '7706205102134103304',
-    date: '2026-11-09',
-    caption: 'Da li je hodajući iskorak dobra vežba za rast gluteusa?',
+    id: '7686528628053642503',
+    date: '2026-09-17',
+    caption:
+      'Kupovina namirnica ne mora da izgleda kao korpa puna „dijetalne hrane”. Ovo su namirnice koje iznova kupujem u Lidlu.',
   },
   {
-    id: '7697259933603007762',
-    date: '2026-10-16',
+    id: '7688442112072748306',
+    date: '2026-09-22',
     caption:
-      'Negativna (ekscentrična) faza pokreta: nije poenta samo da podigneš teg, već i kako ga spuštaš.',
+      'Part 2 namirnica koje najčešće kupujem u Lidlu kada želim da smršam: zasitni obroci koji se lako uklapaju u kalorijski deficit.',
   },
   {
-    id: '7692121062733040897',
-    date: '2026-10-02',
+    id: '7688014685790145810',
+    date: '2026-09-21',
     caption:
-      'Šaka badema može da ima 200+ kalorija, a da te ne zasiti ni približno kao pravi obrok.',
+      'Plan treninga možeš da pronađeš na internetu. Ali online mentorstvo nije samo plan: to su podrška, nadzor i proces napravljen za tebe.',
   },
 ])
 

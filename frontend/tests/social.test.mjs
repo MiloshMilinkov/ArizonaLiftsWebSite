@@ -10,12 +10,10 @@ const locales = ['en', 'sr'].map((locale) =>
   JSON.parse(readFileSync(new URL('../src/locales/' + locale + '.json', import.meta.url))),
 )
 
-test('each platform lists three newest-first posts with captions and a self-hosted poster', () => {
+test('each platform lists three posts with captions and a self-hosted poster', () => {
   const idPattern = { instagram: /^[\w-]{11}$/, tiktok: /^\d{19}$/ }
   for (const [key, platform] of Object.entries(socialPlatforms)) {
     assert.equal(platform.posts.length, 3, key)
-    const dates = platform.posts.map((post) => post.date)
-    assert.deepEqual(dates, [...dates].sort().reverse(), `${key} posts must be newest first`)
     for (const post of platform.posts) {
       assert.match(post.id, idPattern[key])
       assert.match(post.date, /^\d{4}-\d{2}-\d{2}$/)
@@ -27,6 +25,13 @@ test('each platform lists three newest-first posts with captions and a self-host
       for (const group of ['follow', 'viewOn', 'play', 'playerTitle'])
         assert.ok(messages.social[group][key]?.trim(), `Missing social.${group}.${key}`)
   }
+})
+
+test('the same video is never shown on both platforms', () => {
+  const captions = Object.values(socialPlatforms).flatMap((p) =>
+    p.posts.map((post) => post.caption),
+  )
+  assert.equal(new Set(captions).size, captions.length)
 })
 
 test('structured data and link previews point at the real profiles and share image', () => {

@@ -34,6 +34,10 @@ pnpm is not on PATH on this machine; npm works the same.
 
 Updating a post: change its entry, add `public/images/social/ig-<id>.webp` or `tt-<id>.webp` (540x960 WebP, ~25-60 KB), run `npm test`.
 
+- The section shows the year's most-viewed posts, most viewed first, and never the same video on both platforms (a test compares captions). Skip covers that show other people's names or comments.
+- View counts logged out: Instagram's `/arizonalifts/reels/` grid shows views on each tile but stops at 12 reels (login wall). The TikTok embed page JSON has `playCount` for its ~11 recent videos. The full tiktok.com profile shows a slider CAPTCHA, which the user must solve; for older posts ask the user to sign in or solve it in the Browser pane.
+- TikTok photo carousels (cover URL contains `photomode`) have 4:5 covers: fit them whole over a blurred fill instead of cropping to 9:16, or the headline gets cut. TikTok's oEmbed confirms they play in `/player/v1/`.
+
 - Finding the latest posts: logged-out tiktok.com profile pages fail to list videos, but `https://www.tiktok.com/embed/@arizonalifts` has the latest videos in its page JSON (`id`, `desc`, `coverUrl`). Instagram's profile grid works logged out; the cover is the `<video poster>` on `/p/<code>/embed/captioned/`. Both need a real browser; plain curl gets no captions.
 - Dates come from the IDs: TikTok `id >> 32` = unix seconds; Instagram shortcode decoded base64 (`A-Za-z0-9-_`) `>> 23` + 1314220021721 = ms.
 - No image tool is in the project. Convert covers with `sharp` installed in a scratch folder, not as a project dependency (the lockfile is pnpm, and pnpm is not installed here).

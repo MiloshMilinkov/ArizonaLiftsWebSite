@@ -18,7 +18,7 @@ import HeroSlideshow from './HeroSlideshow.vue'
       </p>
       <RouterLink
         class="button primary hero-program-cta"
-        :to="{ name: 'programs', params: localeParams(locale) }"
+        :to="{ name: 'home', params: localeParams(locale), hash: '#programs' }"
         >{{ t('hero.program') }}
         <Dumbbell class="ui-icon" aria-hidden="true" focusable="false" /></RouterLink
       ><RouterLink

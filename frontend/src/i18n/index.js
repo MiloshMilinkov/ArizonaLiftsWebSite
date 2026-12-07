@@ -3,9 +3,12 @@ import en from '@/locales/en.json'
 import sr from '@/locales/sr.json'
 import { defaultLocale } from './locale'
 
-export default createI18n({
-  legacy: false,
-  locale: defaultLocale,
-  fallbackLocale: defaultLocale,
-  messages: { en, sr },
-})
+// A factory, so each prerendered page gets its own instance.
+export function createAppI18n(locale = defaultLocale) {
+  return createI18n({
+    legacy: false,
+    locale,
+    fallbackLocale: defaultLocale,
+    messages: { en, sr },
+  })
+}

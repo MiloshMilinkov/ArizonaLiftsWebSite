@@ -3,6 +3,8 @@ import { MessageCircle } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
 import { computed } from 'vue'
 const { t } = useI18n()
+// On its own page the section heading is the page's h1.
+defineProps({ standalone: Boolean })
 import CoachingFaq from '@/components/programs/CoachingFaq.vue'
 import ProgramCard from '@/components/programs/ProgramCard.vue'
 import { socialLinks } from '@/config/site'
@@ -17,9 +19,9 @@ const personalPrograms = computed(() =>
   <section class="program-heading mentorship-heading">
     <div class="eyebrow"><span class="dot"></span> {{ t('programs.chapter') }}</div>
     <div class="program-title">
-      <h2 class="mentorship-title">
+      <component :is="standalone ? 'h1' : 'h2'" class="mentorship-title">
         {{ t('programs.goals') }}<br /><em>{{ t('programs.forward') }}</em>
-      </h2>
+      </component>
       <p>{{ t('programs.support') }}<br />{{ t('programs.fit') }}</p>
     </div>
   </section>

@@ -2,7 +2,7 @@
   "aboutLabel": "MOJA PRIČA",
   "aboutTitle": "Upoznaj me",
   "about": [
-    "Ja sam Kristina Arizanović, trener iza brenda Arizona Lifts. Licencirani sam fitnes trener i kroz personalne treninge i onlajn mentorstvo pomažem ti da radiš na svojim ciljevima. Diplomirani politikolog na papiru, ali fitnes trener u srcu.",
+    "Ja sam Kristina Arizanović, trener iza brenda Arizona Lifts. Licencirani sam fitnes trener i kroz personalne treninge i online mentorstvo pomažem ti da radiš na svojim ciljevima. Diplomirani politikolog na papiru, ali fitnes trener u srcu.",
     "Moja ljubav prema fitnesu počela je pre pet godina, kada sam se borila sa viškom kilograma i manjkom samopouzdanja. Znam koliko je volje i discipline potrebno za promenu. Trening me je promenio, ne samo fizički već i mentalno.",
     "Fitnes trener sam više od tri godine i pomogla sam više od 100 ljudi da izgrade telo, snagu i samopouzdanje. Moj cilj je da te naučim kako da treniraš pametno, jedeš bez griže savesti i uživaš u procesu.",
     "Danas kroz svoj rad spajam ono što sam naučila kroz edukaciju, lično iskustvo i rad sa klijentkinjama. Sertifikat sam stekla u Savezu za fitnes i rekreaciju Srbije.",
@@ -24,7 +24,7 @@
       "text": "Prvi put počinješ sa treningom snage ili se vraćaš nakon pauze? Kreni uz plan prilagođen tvom iskustvu, video-prikaze vežbi i povratne informacije o tehnici. Korak po korak gradimo sigurnost i održivu rutinu treninga."
     }
   ],
-  "stepsTitle": "Kako funkcioniše onlajn rad sa trenerom",
+  "stepsTitle": "Kako funkcioniše online rad sa trenerom",
   "steps": [
     {
       "title": "Počni razgovorom",
@@ -46,8 +46,8 @@
   "faqTitle": "Pitanja pre početka?",
   "faq": [
     {
-      "q": "Da li je onlajn personalni trener dobar izbor za početnike?",
-      "a": "Onlajn mentorstvo počinje razgovorom o tvom iskustvu, ciljevima i dostupnoj opremi. Plan uključuje video-prikaze vežbi, a tehniku proveravamo putem tvojih snimaka tokom nedeljnih provera. Ako tek počinješ sa treningom snage, javi mi se da pre izbora paketa razgovaramo o podršci koja ti je potrebna."
+      "q": "Da li je online personalni trener dobar izbor za početnike?",
+      "a": "Online mentorstvo počinje razgovorom o tvom iskustvu, ciljevima i dostupnoj opremi. Plan uključuje video-prikaze vežbi, a tehniku proveravamo putem tvojih snimaka tokom nedeljnih provera. Ako tek počinješ sa treningom snage, javi mi se da pre izbora paketa razgovaramo o podršci koja ti je potrebna."
     },
     {
       "q": "Mogu li da treniram kod kuće i koja oprema mi je potrebna?",
@@ -55,7 +55,7 @@
     },
     {
       "q": "Kako funkcionišu praćenje napretka i provera tehnike?",
-      "a": "Svaki onlajn paket uključuje nedeljne provere napretka, proveru tehnike putem snimaka i prilagođavanje plana tokom tih provera. Advanced i Premium uključuju i podršku putem poruka između nedeljnih provera."
+      "a": "Svaki online paket uključuje nedeljne provere napretka, proveru tehnike putem snimaka i prilagođavanje plana tokom tih provera. Advanced i Premium uključuju i podršku putem poruka između nedeljnih provera."
     },
     {
       "q": "Koja podrška u ishrani je uključena?",
@@ -76,8 +76,8 @@
       "a": "Izaberi „Raspitaj se o mentorstvu” na željenom paketu, pa Instagram ili imejl. Imejl već sadrži naziv paketa u naslovu kako bi sa Kristinom razgovarao/la o odgovarajućoj podršci."
     },
     {
-      "q": "Koja je razlika između onlajn mentorstva i personalnih treninga uživo?",
-      "a": "Kod onlajn mentorstva pratiš plan treninga u aplikaciji i šalješ snimke za proveru tehnike tokom nedeljnih provera. Advanced i Premium uključuju i poruke između provera. Na personalnim treninzima uživo radimo zajedno tokom termina, pa mogu da usmeravam tvoju tehniku dok vežbaš. Javi mi se da potvrdimo lokaciju i dostupnost."
+      "q": "Koja je razlika između online mentorstva i personalnih treninga uživo?",
+      "a": "Kod online mentorstva pratiš plan treninga u aplikaciji i šalješ snimke za proveru tehnike tokom nedeljnih provera. Advanced i Premium uključuju i poruke između provera. Na personalnim treninzima uživo radimo zajedno tokom termina, pa mogu da usmeravam tvoju tehniku dok vežbaš. Javi mi se da potvrdimo lokaciju i dostupnost."
     },
     {
       "q": "Da li personalni trening može da podrži moj cilj mršavljenja?",
@@ -90,7 +90,7 @@
   "playPhotos": "Pokreni fotografije",
   "photoLabels": ["Upoznaj me", "Moja promena", "Moja promena — leđa", "Moja promena — profil"],
   "photoAlts": [
-    "Kristina Arizanović, fitnes trener i onlajn mentor",
+    "Kristina Arizanović, fitnes trener i online mentor",
     "Kristinina lična transformacija: dve fotografije jednu pored druge",
     "Kristinina lična transformacija prikazana s leđa",
     "Kristinina lična transformacija prikazana iz profila"

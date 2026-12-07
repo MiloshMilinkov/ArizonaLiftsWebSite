@@ -72,17 +72,17 @@ main:focus {
   padding: 2px 7px;
   transform: rotate(-7deg);
 }
-nav {
+.header nav {
   display: flex;
   align-items: center;
   gap: 38px;
   font-size: 0.9rem;
 }
-nav > a:not(.nav-cta) {
+.header nav > a:not(.nav-cta) {
   padding: 12px 0;
   border-bottom: 2px solid transparent;
 }
-nav > a.router-link-exact-active {
+.header nav > a.router-link-exact-active {
   border-color: var(--ink);
 }
 .nav-cta {
@@ -319,6 +319,7 @@ footer {
   color: var(--muted-on-dark);
   font-size: 0.9rem;
 }
+.footer-pages a,
 .footer-socials a {
   font-size: 0.9rem;
 }
@@ -559,7 +560,7 @@ footer {
   .menu {
     display: block;
   }
-  nav {
+  .header nav {
     display: none;
     position: absolute;
     top: 79px;
@@ -572,7 +573,7 @@ footer {
     align-items: stretch;
     gap: 18px;
   }
-  nav.open {
+  .header nav.open {
     display: flex;
     flex-direction: column;
   }
@@ -614,6 +615,7 @@ footer {
   }
   .footer-top {
     align-items: start;
+    flex-wrap: wrap;
     gap: 20px;
   }
   .footer-bottom {
@@ -786,6 +788,7 @@ h6 {
   font-family: var(--font-body);
 }
 
+.footer-pages,
 .footer-socials {
   display: flex;
   flex-direction: column;

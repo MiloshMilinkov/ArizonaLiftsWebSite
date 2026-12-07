@@ -8,14 +8,18 @@ pnpm is not on PATH on this machine; npm works the same.
 
 - Install: `npm install`
 - Dev: `npm run dev` (Vite on 127.0.0.1:5173). Root `Start-Dev.ps1` does the same.
-- Build: `npm run build` → `frontend/dist`. Root `Build.ps1` does the same.
+- Build: `npm run build` → `frontend/dist`: client build, then an SSR build (`src/entry-server.js` → `.ssr/`, deleted afterwards), then `build/prerender.js` writes one HTML file per page. Root `Build.ps1` does the same.
+- Check the built site with the `dist-preview` launch config (Vite preview serves `programs.html` at `/programs`, like Cloudflare Pages).
 - Test: `npm test` (node:test over `tests/*.test.mjs`: locale key parity, content, SEO)
 - Format: `npm run format` / `npm run format:check` (Prettier)
 - No typecheck or lint step. Deploy `frontend/dist` with SPA fallback (`public/_redirects`).
 
 ## Layout
 
-- `src/views/JourneyView.vue` renders Home, Programs and Transformations as one long scrolling page; the nav highlights the section in view.
+- `src/views/JourneyView.vue` (`/`, `/en`) renders Home, Programs and Transformations as one long scrolling page; the nav links to `/#programs` etc. and highlights the section in view.
+- `/programs` and `/transformations` are standalone pages (`SectionPage.vue`): only that section, with its heading as the h1, so search engines can rank them. The footer and the home "explore" link point to them.
+- `src/router/index.js` and `src/i18n/index.js` export factories, used by `main.js` (browser) and `entry-server.js` (prerender).
+- Global `nav` CSS is scoped to `.header nav`. Any other `<nav>` (like the footer's) would otherwise become the mobile drop-down.
 - `src/components/{home,layout,programs,transformations,common}` — PascalCase components, scoped styles.
 - `src/config/site.js` — social and contact links. `src/config/socialPosts.js` — the 3 Instagram + 3 TikTok posts shown in the home "Latest" section.
 - `src/content/*.json` — profile, programs, coaching copy per language. `src/locales/{en,sr}.json` — UI strings.
@@ -46,8 +50,12 @@ Updating a post: change its entry, add `public/images/social/ig-<id>.webp` or `t
 
 ## SEO
 
-- `index.html` holds static Open Graph tags (share image `public/og-image.jpg`, 1200x630) and JSON-LD (WebSite + Person with `sameAs` to the social profiles). Crawlers for link previews don't run JS, so these stay in English for both languages.
-- `src/seo/metadata.js` sets title, description, canonical and hreflang (en, sr, x-default) at runtime. The sitemap and robots.txt are emitted by `build/seo.js`.
+- Every page is prerendered: `build/prerender.js` replaces `index.html`'s `<!-- seo-head -->` block with that page's title, description, canonical, hreflang, Open Graph (share image `public/og-image.jpg`) and JSON-LD (`headHtml` in `src/seo/metadata.js`, `src/seo/structuredData.js`: WebSite, WebPage, Person with credential and `sameAs`, two Services in Serbia), and puts the rendered app in `#app`. Output: `index.html`, `programs.html`, `transformations.html`, `en.html`, `en/programs.html`, `en/transformations.html`. Cloudflare Pages serves `/en` from `en.html`. Unknown paths fall back to `index.html` (the Pages SPA fallback).
+- `main.js` hydrates when `#app` has content (`createSSRApp`) and does a plain mount on the dev server. Code that reads `window` or `document` belongs in `onMounted`. Text that can differ between build and visit (the year, formatted dates) gets `data-allow-mismatch="text"`. `<Teleport to="body">` output goes at the start of `<body>`, because Vue hydrates it from there.
+- To debug a hydration mismatch, temporarily add `define: { __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'true' }` to `vite.config.js`, then build and read the console.
+- At runtime `applyMetadata` updates title, description, canonical and hreflang after client-side navigation. Per-page copy lives in `locales/*.json` `meta` (`home`/`description`, `programs`/`programsDescription`, `transformations`/`transformationsDescription`); tests cap titles at 60 characters and descriptions at 160.
+- Serbian copy says "online", never "onlajn" (that's what people search for; a test checks it).
+- The sitemap (all six URLs) and robots.txt are emitted by `build/seo.js`.
 - URLs: Serbian is the default at the bare paths (`/`, `/programs`, `/transformations`), English under `/en`. Old `/sr/*` URLs 301 to the bare paths (`public/_redirects` + router). Build links with `localeParams(locale)` from `src/i18n/locale.js`, never `params: { locale }`. The URL alone picks the language (no browser detection): auto-redirecting `/` made Google flag `/en` as a duplicate.
 - Run Prettier only on the files you changed: `npx prettier --write src` on Windows rewrites CRLF line endings in every untouched file.
 

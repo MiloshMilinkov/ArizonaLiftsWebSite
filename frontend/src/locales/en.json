@@ -17,7 +17,8 @@
   "footer": {
     "tagline": "Build strength. Find your confidence.",
     "rights": "All rights reserved.",
-    "motto": "One rep. One day. One stronger you."
+    "motto": "One rep. One day. One stronger you.",
+    "pages": "Pages"
   },
   "hero": {
     "eyebrow": "ARIZONA LIFTS",
@@ -101,10 +102,12 @@
     "emailSubject": "Mentorship inquiry — {program}"
   },
   "meta": {
-    "home": "Arizona Lifts — Personal Training & Online Coaching with Kristina",
-    "programs": "Programs & mentorship — Arizona Lifts",
+    "home": "Personal Trainer & Online Coaching in Serbia | Arizona Lifts",
     "description": "Personal training and online fitness coaching with Kristina Arizanović. Personalized plans for beginner strength training, weight-loss goals and lasting habits.",
-    "transformations": "Client transformations — Arizona Lifts"
+    "programs": "Online Coaching & Personal Training Programs | Arizona Lifts",
+    "programsDescription": "Compare the Basic, Advanced and Premium online coaching packages: a training and nutrition plan, technique reviews, weekly check-ins and in-person sessions.",
+    "transformations": "Client Transformations & Reviews | Arizona Lifts",
+    "transformationsDescription": "Results and experiences from clients training with Kristina Arizanović through online coaching and in-person personal training."
   },
   "transformations": {
     "eyebrow": "PROGRESS, IN YOUR OWN WORDS",

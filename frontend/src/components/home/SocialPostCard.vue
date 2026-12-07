@@ -79,7 +79,7 @@ onBeforeUnmount(() => window.removeEventListener('message', onMessage))
       <span class="social-post__play" aria-hidden="true"><Play focusable="false" /></span>
     </button>
     <div class="social-post__body">
-      <time :datetime="post.date">{{ dateLabel }}</time>
+      <time :datetime="post.date" data-allow-mismatch="text">{{ dateLabel }}</time>
       <p :id="captionId" lang="sr">{{ post.caption }}</p>
       <a
         :href="platform.url(post.id)"

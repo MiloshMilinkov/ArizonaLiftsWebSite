@@ -1,6 +1,6 @@
 {
   "profile": {
-    "description": "Arizona Lifts spaja onlajn fitnes mentorstvo i personalne treninge sa Kristinom Arizanović. Bilo da počinješ sa treningom snage, vraćaš se nakon pauze ili želiš da radiš na mršavljenju, polazimo od tvog iskustva i gradimo plan koji se uklapa u tvoju svakodnevicu.",
+    "description": "Arizona Lifts spaja online fitnes mentorstvo i personalne treninge sa Kristinom Arizanović. Bilo da počinješ sa treningom snage, vraćaš se nakon pauze ili želiš da radiš na mršavljenju, polazimo od tvog iskustva i gradimo plan koji se uklapa u tvoju svakodnevicu.",
     "quote": "Posveti se sebi. Snaga dolazi korak po korak.",
     "quoteAttribution": "Malo motivacije za sledeći trening"
   },
@@ -8,7 +8,7 @@
     {
       "id": "basic",
       "name": "Basic",
-      "category": "ONLAJN MENTORSTVO",
+      "category": "ONLINE MENTORSTVO",
       "label": "Tvoja osnova za napredak",
       "description": "Personalizovan trening, plan ishrane i podrška kroz nedeljne provere napretka.",
       "features": [
@@ -30,7 +30,7 @@
     {
       "id": "advanced",
       "name": "Advanced",
-      "category": "ONLAJN MENTORSTVO",
+      "category": "ONLINE MENTORSTVO",
       "label": "Dodatna individualna podrška",
       "description": "Sve iz Basic paketa, uz podršku porukama između nedeljnih provera, smernice za navike u ishrani i individualne video-konsultacije.",
       "features": [
@@ -46,8 +46,8 @@
     {
       "id": "premium",
       "name": "Premium",
-      "category": "ONLAJN MENTORSTVO",
-      "label": "Onlajn podrška uz trening uživo",
+      "category": "ONLINE MENTORSTVO",
+      "label": "Online podrška uz trening uživo",
       "description": "Sve pogodnosti Basic i Advanced paketa, uz jedan trening uživo.",
       "features": [
         "Sve što obuhvataju Basic i Advanced paketi",

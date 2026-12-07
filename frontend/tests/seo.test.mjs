@@ -1,11 +1,11 @@
-import { createI18n } from 'vue-i18n'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { normalizeOrigin, pageMetadata, sitemapXml } from '../src/seo/metadata.js'
+import { headHtml, normalizeOrigin, pageMetadata, sitemapXml } from '../src/seo/metadata.js'
+import { structuredData } from '../src/seo/structuredData.js'
 import { siteOrigin } from '../src/config/seo.js'
 import { seoFiles } from '../build/seo.js'
-import { localeParams, localePath, routeLocale } from '../src/i18n/locale.js'
+import { localeParams, localePath, pages, routeLocale } from '../src/i18n/locale.js'
 
 test('Serbian is the default at the bare URL and English lives under /en', () => {
   assert.equal(localePath('sr'), '/')
@@ -17,25 +17,75 @@ test('Serbian is the default at the bare URL and English lives under /en', () =>
     assert.equal(routeLocale(params), 'sr')
 })
 
-test('canonical and language alternates use the production domain and matching language', () => {
-  for (const [locale, path] of [
+const metaFor = (locale) =>
+  JSON.parse(readFileSync(new URL('../src/locales/' + locale + '.json', import.meta.url))).meta
+
+test('each page has its own path, canonical, title and description in both languages', () => {
+  assert.deepEqual(pages, ['home', 'programs', 'transformations'])
+  for (const [locale, prefix] of [
     ['en', '/en'],
-    ['sr', '/'],
+    ['sr', ''],
   ]) {
-    const messages = JSON.parse(
-      readFileSync(new URL('../src/locales/' + locale + '.json', import.meta.url)),
-    ).meta
-    const meta = pageMetadata(siteOrigin, locale, messages)
-    assert.equal(meta.canonical, siteOrigin + path)
-    assert.equal(meta.title, messages.home)
-    const i18n = createI18n({ legacy: false, locale, messages: { [locale]: { meta: messages } } })
-    assert.equal(i18n.global.t('meta.home'), messages.home)
-    assert.ok(meta.description.includes('Kristin'))
-    assert.deepEqual(meta.alternates, [
-      { language: 'en', href: siteOrigin + '/en' },
-      { language: 'sr', href: siteOrigin + '/' },
-      { language: 'x-default', href: siteOrigin + '/' },
-    ])
+    const messages = metaFor(locale)
+    const titles = new Set()
+    for (const page of pages) {
+      const path = page === 'home' ? prefix || '/' : prefix + '/' + page
+      assert.equal(localePath(locale, page), path)
+      const meta = pageMetadata(siteOrigin, locale, page, messages)
+      assert.equal(meta.canonical, siteOrigin + path)
+      assert.ok(meta.title && meta.title.length <= 60, locale + ' ' + page + ' title')
+      assert.ok(meta.description && meta.description.length <= 160, locale + ' ' + page)
+      titles.add(meta.title)
+      assert.deepEqual(meta.alternates, [
+        { language: 'en', href: siteOrigin + localePath('en', page) },
+        { language: 'sr', href: siteOrigin + localePath('sr', page) },
+        { language: 'x-default', href: siteOrigin + localePath('sr', page) },
+      ])
+    }
+    assert.equal(titles.size, pages.length)
+    assert.ok(pageMetadata(siteOrigin, locale, 'home', messages).description.includes('Kristin'))
+  }
+})
+
+test('Serbian titles use the words people search for', () => {
+  const meta = metaFor('sr')
+  assert.match(meta.home, /personalni trener/i)
+  assert.match(meta.home, /online trening/i)
+  // Serbians search "online", not the transcribed "onlajn".
+  for (const file of ['locales/sr.json', 'content/sr.json', 'content/coaching.sr.json'])
+    assert.doesNotMatch(readFileSync(new URL('../src/' + file, import.meta.url), 'utf8'), /onlajn/i)
+})
+
+test('prerendered head tags carry the page language, escape text and embed safe JSON-LD', () => {
+  const meta = pageMetadata(siteOrigin, 'sr', 'programs', {
+    programs: 'A "quoted" <title> & more',
+    programsDescription: 'Opis',
+  })
+  const head = headHtml(siteOrigin, meta, { text: '</script><script>alert(1)</script>' })
+  assert.ok(head.includes('<title>A &quot;quoted&quot; &lt;title&gt; &amp; more</title>'))
+  assert.ok(head.includes('<link rel="canonical" href="' + siteOrigin + '/programs" />'))
+  assert.ok(head.includes('hreflang="en" href="' + siteOrigin + '/en/programs"'))
+  assert.ok(head.includes('property="og:locale" content="sr_RS"'))
+  assert.ok(head.includes('property="og:url" content="' + siteOrigin + '/programs"'))
+  assert.ok(!head.includes('</script><script>'))
+  assert.equal((head.match(/<\/script>/g) || []).length, 1)
+})
+
+test('structured data describes Kristina, her credential and services in Serbia, per language', () => {
+  for (const locale of ['sr', 'en']) {
+    const graph = structuredData(siteOrigin, locale, 'programs')['@graph']
+    const person = graph.find((node) => node['@type'] === 'Person')
+    assert.equal(person.name, 'Kristina Arizanović')
+    assert.equal(person.hasCredential.recognizedBy.name, 'Savez za fitnes i rekreaciju Srbije')
+    const services = graph.filter((node) => node['@type'] === 'Service')
+    assert.equal(services.length, 2)
+    for (const service of services) {
+      assert.equal(service.areaServed.name, 'Serbia')
+      assert.equal(service.provider['@id'], person['@id'])
+      assert.ok(person.makesOffer.some((offer) => offer.itemOffered['@id'] === service['@id']))
+    }
+    const page = graph.find((node) => node['@type'] === 'WebPage')
+    assert.equal(page.url, siteOrigin + localePath(locale, 'programs'))
   }
 })
 
@@ -50,16 +100,16 @@ test('origin validation prevents malformed canonical and sitemap URLs', () => {
     assert.throws(() => normalizeOrigin(bad))
 })
 
-test('build emits a sitemap with only two canonical URLs and a discoverable robots file', () => {
+test('build emits a sitemap with every page in both languages and a discoverable robots file', () => {
   const output = []
   seoFiles().generateBundle.call({ emitFile: (file) => output.push(file) })
   const sitemap = output.find((file) => file.fileName === 'sitemap.xml').source
   assert.equal(sitemap, sitemapXml(siteOrigin))
-  assert.equal((sitemap.match(/<loc>/g) || []).length, 2)
-  assert.ok(sitemap.includes('<loc>' + siteOrigin + '/en</loc>'))
-  assert.ok(sitemap.includes('<loc>' + siteOrigin + '/</loc>'))
+  assert.equal((sitemap.match(/<loc>/g) || []).length, 6)
+  for (const locale of ['sr', 'en'])
+    for (const page of pages)
+      assert.ok(sitemap.includes('<loc>' + siteOrigin + localePath(locale, page) + '</loc>'))
   assert.ok(!sitemap.includes('/sr'))
-  assert.ok(!sitemap.includes('/programs'))
   const robots = output.find((file) => file.fileName === 'robots.txt').source
   assert.ok(robots.includes('Allow: /'))
   assert.ok(robots.includes('Sitemap: ' + siteOrigin + '/sitemap.xml'))

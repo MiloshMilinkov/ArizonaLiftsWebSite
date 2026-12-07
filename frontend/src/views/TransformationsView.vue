@@ -5,13 +5,17 @@ import ClientComment from '@/components/transformations/ClientComment.vue'
 import comments from '@/content/testimonials.json'
 import stories from '@/content/transformations.json'
 const { t } = useI18n()
+// On its own page the section heading is the page's h1.
+defineProps({ standalone: Boolean })
 </script>
 
 <template>
   <section class="transformations" aria-labelledby="transformations-title">
     <div class="transformations__heading">
       <span class="eyebrow">{{ t('transformations.eyebrow') }}</span>
-      <h2 id="transformations-title">{{ t('transformations.title') }}</h2>
+      <component :is="standalone ? 'h1' : 'h2'" id="transformations-title">{{
+        t('transformations.title')
+      }}</component>
       <p>{{ t('transformations.description') }}</p>
     </div>
     <div class="transformations__grid">

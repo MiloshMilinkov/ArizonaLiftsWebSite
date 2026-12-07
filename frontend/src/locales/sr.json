@@ -17,14 +17,15 @@
   "footer": {
     "tagline": "Izgradi snagu. Pronađi samopouzdanje.",
     "rights": "Sva prava zadržana.",
-    "motto": "Ponavljanje po ponavljanje. Dan po dan. Do više snage."
+    "motto": "Ponavljanje po ponavljanje. Dan po dan. Do više snage.",
+    "pages": "Stranice"
   },
   "hero": {
     "eyebrow": "ARIZONA LIFTS",
     "line1": "Tvoj tempo.",
     "line2": "Moja podrška.",
     "line3": "Tvoja promena.",
-    "description": "Personalni treninzi i onlajn fitnes mentorstvo sa Kristinom Arizanović. Uz personalizovan plan treninga i nedeljno praćenje, radi na snazi, mršavljenju i većem samopouzdanju.",
+    "description": "Personalni treninzi i online trening sa Kristinom Arizanović, licenciranim fitnes trenerom. Uz personalizovan plan treninga i nedeljno praćenje, radi na snazi, mršavljenju i većem samopouzdanju.",
     "program": "Pronađi svoj program",
     "about": "Upoznaj me",
     "purpose": "SNAGA SA CILJEM",
@@ -77,9 +78,9 @@
   },
   "programs": {
     "chapter": "PODRŠKA NA TVOM PUTU",
-    "goals": "Onlajn",
-    "forward": "mentorstvo",
-    "support": "Onlajn fitnes trener i plan prilagođen tvojim ciljevima.",
+    "goals": "Online",
+    "forward": "trening",
+    "support": "Online fitnes trener i plan prilagođen tvojim ciljevima.",
     "fit": "Uporedi Basic, Advanced i Premium pakete za personalizovan trening, nedeljno praćenje i nivo podrške koji ti odgovara.",
     "note": "Advanced obuhvata sve pogodnosti Basic paketa. Premium dodaje jedan trening uživo uz sve iz Advanced paketa.",
     "loading": "Učitavanje programa…",
@@ -101,10 +102,12 @@
     "emailSubject": "Upit za mentorstvo — {program}"
   },
   "meta": {
-    "home": "Arizona Lifts — Personalni trener i onlajn mentorstvo sa Kristinom",
-    "programs": "Programi i mentorstvo — Arizona Lifts",
-    "description": "Personalni treninzi i onlajn fitnes mentorstvo sa Kristinom Arizanović. Planovi za trening snage, početnike, ciljeve mršavljenja i održive navike.",
-    "transformations": "Transformacije klijenata — Arizona Lifts"
+    "home": "Personalni trener i online trening | Arizona Lifts",
+    "description": "Online trening i personalni treninzi sa Kristinom Arizanović, licenciranim fitnes trenerom. Plan treninga i ishrane, nedeljno praćenje, mršavljenje i snaga.",
+    "programs": "Online trening i personalni treninzi: paketi | Arizona Lifts",
+    "programsDescription": "Uporedi Basic, Advanced i Premium pakete online treninga sa personalnim trenerom: plan treninga i ishrane, provera tehnike, nedeljni check-in i treninzi uživo.",
+    "transformations": "Transformacije i iskustva klijenata | Arizona Lifts",
+    "transformationsDescription": "Rezultati i iskustva klijenata koji treniraju sa Kristinom Arizanović kroz online trening i personalne treninge uživo."
   },
   "transformations": {
     "eyebrow": "NAPREDAK, VAŠIM REČIMA",

@@ -4,6 +4,8 @@ import { existsSync, readFileSync } from 'node:fs'
 import { socialPlatforms } from '../src/config/socialPosts.js'
 import { socialLinks } from '../src/config/site.js'
 import { siteOrigin } from '../src/config/seo.js'
+import { headHtml, pageMetadata } from '../src/seo/metadata.js'
+import { structuredData } from '../src/seo/structuredData.js'
 
 const publicFile = (path) => new URL('../public' + path, import.meta.url)
 const locales = ['en', 'sr'].map((locale) =>
@@ -35,11 +37,15 @@ test('the same video is never shown on both platforms', () => {
 })
 
 test('structured data and link previews point at the real profiles and share image', () => {
-  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
-  const json = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]
-  const person = JSON.parse(json)['@graph'].find((node) => node['@type'] === 'Person')
+  const person = structuredData(siteOrigin, 'sr', 'home')['@graph'].find(
+    (node) => node['@type'] === 'Person',
+  )
   assert.deepEqual(person.sameAs, Object.values(socialLinks))
-  const image = html.match(/property="og:image" content="([^"]+)"/)[1]
+  const image = headHtml(
+    siteOrigin,
+    pageMetadata(siteOrigin, 'sr', 'home', { home: 'T', description: 'D' }),
+    {},
+  ).match(/property="og:image" content="([^"]+)"/)[1]
   assert.ok(image.startsWith(siteOrigin + '/'))
   assert.ok(existsSync(publicFile(image.slice(siteOrigin.length))))
 })

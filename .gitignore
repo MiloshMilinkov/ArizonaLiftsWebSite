@@ -63,3 +63,6 @@ Desktop.ini
 
 # Intentionally track package manifests, lockfiles, pnpm-workspace.yaml,
 # appsettings.json, launchSettings.json, and all source/content assets.
+
+# Server build used only while prerendering
+.ssr/

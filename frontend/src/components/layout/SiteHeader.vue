@@ -3,7 +3,7 @@ import { MessageCircle } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
 import { localeParams } from '@/i18n/locale'
 const { t, locale } = useI18n()
-import { onMounted, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, onMounted, onBeforeUnmount, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import SiteBrand from './SiteBrand.vue'
 import LanguageSwitcher from './LanguageSwitcher.vue'
@@ -24,6 +24,8 @@ function closeOutside(event) {
 onMounted(() => document.addEventListener('pointerdown', closeOutside))
 onBeforeUnmount(() => document.removeEventListener('pointerdown', closeOutside))
 const route = useRoute()
+// Home tracks the section in view; the programs and transformations pages are their own section.
+const current = computed(() => (route.name === 'home' ? activeSection.value : route.name))
 watch(
   () => route.path,
   () => {
@@ -52,15 +54,19 @@ watch(
       <RouterLink
         v-for="section in ['home', 'programs', 'transformations']"
         :key="section"
-        :to="{ name: section, params: localeParams(locale) }"
+        :to="{
+          name: 'home',
+          params: localeParams(locale),
+          hash: section === 'home' ? '' : '#' + section,
+        }"
         custom
         v-slot="{ href, navigate }"
       >
         <a
           :href="href"
           @click="navigate"
-          :class="{ 'router-link-exact-active': activeSection === section }"
-          :aria-current="activeSection === section ? 'location' : undefined"
+          :class="{ 'router-link-exact-active': current === section }"
+          :aria-current="current === section ? 'location' : undefined"
           >{{ t('nav.' + section) }}</a
         >
       </RouterLink>

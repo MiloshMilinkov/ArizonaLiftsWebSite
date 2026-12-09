@@ -25,7 +25,7 @@
     "line1": "Your pace.",
     "line2": "My support.",
     "line3": "Your progress.",
-    "description": "Personal training and online fitness coaching with Kristina Arizanović. Build strength, work towards weight-loss goals and grow your confidence with a personalized training plan and weekly check-ins.",
+    "description": "Personal training in Belgrade (New Belgrade and Zemun) and online fitness coaching with Kristina Arizanović. Build strength, work towards weight-loss goals and grow your confidence with a personalized training plan and weekly check-ins.",
     "program": "Find your program",
     "about": "Get to know me",
     "purpose": "STRENGTH WITH PURPOSE",
@@ -89,7 +89,7 @@
     "for": "Who is this for?",
     "ask": "Ask about mentorship",
     "personalTitle": "In-person personal training",
-    "personalDescription": "Train alongside me with a plan tailored to your experience and goals. During in-person sessions, I guide your exercise technique and help you build confidence with strength training. Contact me to confirm the location and available times before booking.",
+    "personalDescription": "Train alongside me with a plan tailored to your experience and goals. During in-person sessions, I guide your exercise technique and help you build confidence with strength training. We train in Belgrade, in New Belgrade and Zemun: at Gym Plus, or by arrangement at another gym such as Mega Gym or Iron Republic. Contact me to book a time.",
     "recommended": "Recommended"
   },
   "contact": {
@@ -102,10 +102,10 @@
     "emailSubject": "Mentorship inquiry — {program}"
   },
   "meta": {
-    "home": "Personal Trainer & Online Coaching in Serbia | Arizona Lifts",
-    "description": "Personal training and online fitness coaching with Kristina Arizanović. Personalized plans for beginner strength training, weight-loss goals and lasting habits.",
-    "programs": "Online Coaching & Personal Training Programs | Arizona Lifts",
-    "programsDescription": "Compare the Basic, Advanced and Premium online coaching packages: a training and nutrition plan, technique reviews, weekly check-ins and in-person sessions.",
+    "home": "Personal Trainer Belgrade & Online Coaching | Arizona Lifts",
+    "description": "Personal training in Belgrade (New Belgrade, Zemun) and online fitness coaching with Kristina Arizanović. Plans for strength, weight loss and lasting habits.",
+    "programs": "Personal Training Belgrade & Online Coaching | Arizona Lifts",
+    "programsDescription": "Basic, Advanced and Premium online coaching packages and in-person training in Belgrade (New Belgrade, Zemun): training and nutrition plans, weekly check-ins.",
     "transformations": "Client Transformations & Reviews | Arizona Lifts",
     "transformationsDescription": "Results and experiences from clients training with Kristina Arizanović through online coaching and in-person personal training."
   },

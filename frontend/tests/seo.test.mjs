@@ -51,6 +51,10 @@ test('Serbian titles use the words people search for', () => {
   const meta = metaFor('sr')
   assert.match(meta.home, /personalni trener/i)
   assert.match(meta.home, /online trening/i)
+  assert.match(meta.home, /Beograd/)
+  assert.match(meta.description, /Novi Beograd/)
+  assert.match(meta.description, /Zemun/)
+  assert.match(metaFor('en').home, /Belgrade/)
   // Serbians search "online", not the transcribed "onlajn".
   for (const file of ['locales/sr.json', 'content/sr.json', 'content/coaching.sr.json'])
     assert.doesNotMatch(readFileSync(new URL('../src/' + file, import.meta.url), 'utf8'), /onlajn/i)
@@ -79,8 +83,15 @@ test('structured data describes Kristina, her credential and services in Serbia,
     assert.equal(person.hasCredential.recognizedBy.name, 'Savez za fitnes i rekreaciju Srbije')
     const services = graph.filter((node) => node['@type'] === 'Service')
     assert.equal(services.length, 2)
+    const [online, personal] = services
+    assert.equal(online.areaServed.name, 'Serbia')
+    // In-person training is in Belgrade: New Belgrade and Zemun.
+    assert.deepEqual(
+      personal.areaServed.map((place) => place.name),
+      ['Belgrade', 'Novi Beograd', 'Zemun'],
+    )
+    assert.equal(person.workLocation.name, 'Belgrade')
     for (const service of services) {
-      assert.equal(service.areaServed.name, 'Serbia')
       assert.equal(service.provider['@id'], person['@id'])
       assert.ok(person.makesOffer.some((offer) => offer.itemOffered['@id'] === service['@id']))
     }

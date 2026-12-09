@@ -39,21 +39,38 @@ const copy = {
   },
 }
 
-// JSON-LD for one page: who Kristina is, what she offers and where (Serbia, and online).
+// In-person training happens in these parts of Belgrade; online coaching covers all of Serbia.
+export const trainingAreas = ['Novi Beograd', 'Zemun']
+
+// JSON-LD for one page: who Kristina is, what she offers and where.
 export function structuredData(origin, locale, page) {
   const language = locale === 'en' ? 'en' : 'sr'
   const text = copy[language]
   const id = (fragment) => origin + '/#' + fragment
   const pageUrl = origin + localePath(language, page)
   const serbia = { '@type': 'Country', name: 'Serbia' }
-  const service = (key, serviceType) => ({
+  const belgrade = {
+    '@type': 'City',
+    name: 'Belgrade',
+    alternateName: 'Beograd',
+    containedInPlace: serbia,
+  }
+  const belgradeAreas = [
+    belgrade,
+    ...trainingAreas.map((name) => ({
+      '@type': 'AdministrativeArea',
+      name,
+      containedInPlace: belgrade,
+    })),
+  ]
+  const service = (key, serviceType, areaServed) => ({
     '@type': 'Service',
     '@id': id(key + '-' + language),
     name: text[key].name,
     description: text[key].description,
     serviceType,
     provider: { '@id': id('kristina') },
-    areaServed: serbia,
+    areaServed,
     url: origin + localePath(language, 'programs'),
   })
   return {
@@ -84,6 +101,7 @@ export function structuredData(origin, locale, page) {
         url: origin + '/',
         image: origin + '/og-image.jpg',
         email: 'mailto:' + contactLinks.email,
+        workLocation: belgrade,
         knowsLanguage: ['sr', 'en'],
         knowsAbout: text.knowsAbout,
         hasCredential: {
@@ -97,8 +115,8 @@ export function structuredData(origin, locale, page) {
         ],
         sameAs: Object.values(socialLinks),
       },
-      service('online', 'Online personal training'),
-      service('personal', 'Personal training'),
+      service('online', 'Online personal training', serbia),
+      service('personal', 'Personal training', belgradeAreas),
     ],
   }
 }

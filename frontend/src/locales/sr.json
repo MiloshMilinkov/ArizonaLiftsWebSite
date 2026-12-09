@@ -25,7 +25,7 @@
     "line1": "Tvoj tempo.",
     "line2": "Moja podrška.",
     "line3": "Tvoja promena.",
-    "description": "Personalni treninzi i online trening sa Kristinom Arizanović, licenciranim fitnes trenerom. Uz personalizovan plan treninga i nedeljno praćenje, radi na snazi, mršavljenju i većem samopouzdanju.",
+    "description": "Personalni treninzi u Beogradu (Novi Beograd i Zemun) i online trening sa Kristinom Arizanović, licenciranim fitnes trenerom. Uz personalizovan plan treninga i nedeljno praćenje, radi na snazi, mršavljenju i većem samopouzdanju.",
     "program": "Pronađi svoj program",
     "about": "Upoznaj me",
     "purpose": "SNAGA SA CILJEM",
@@ -89,7 +89,7 @@
     "for": "Kome je namenjeno?",
     "ask": "Raspitaj se o mentorstvu",
     "personalTitle": "Personalni treninzi uživo",
-    "personalDescription": "Treniraj sa mnom uz plan prilagođen tvom iskustvu i ciljevima. Tokom personalnih treninga uživo usmeravam tvoju tehniku izvođenja vežbi i pomažem ti da stekneš sigurnost u treningu snage. Javi mi se da potvrdimo lokaciju i dostupne termine pre zakazivanja.",
+    "personalDescription": "Treniraj sa mnom uz plan prilagođen tvom iskustvu i ciljevima. Tokom personalnih treninga uživo usmeravam tvoju tehniku izvođenja vežbi i pomažem ti da stekneš sigurnost u treningu snage. Treniramo u Beogradu, na Novom Beogradu i u Zemunu, u teretani Gym Plus ili po dogovoru u drugoj teretani, na primer Mega Gym ili Iron Republic. Javi mi se da dogovorimo termin.",
     "recommended": "Preporučeni izbor"
   },
   "contact": {
@@ -102,10 +102,10 @@
     "emailSubject": "Upit za mentorstvo — {program}"
   },
   "meta": {
-    "home": "Personalni trener i online trening | Arizona Lifts",
-    "description": "Online trening i personalni treninzi sa Kristinom Arizanović, licenciranim fitnes trenerom. Plan treninga i ishrane, nedeljno praćenje, mršavljenje i snaga.",
-    "programs": "Online trening i personalni treninzi: paketi | Arizona Lifts",
-    "programsDescription": "Uporedi Basic, Advanced i Premium pakete online treninga sa personalnim trenerom: plan treninga i ishrane, provera tehnike, nedeljni check-in i treninzi uživo.",
+    "home": "Personalni trener Beograd i online trening | Arizona Lifts",
+    "description": "Personalni treninzi u Beogradu (Novi Beograd, Zemun) i online trening sa Kristinom Arizanović, licenciranim fitnes trenerom. Plan treninga i ishrane.",
+    "programs": "Personalni treninzi Beograd i online trening | Arizona Lifts",
+    "programsDescription": "Basic, Advanced i Premium paketi online treninga i personalni treninzi uživo u Beogradu (Novi Beograd, Zemun): plan treninga i ishrane i nedeljni check-in.",
     "transformations": "Transformacije i iskustva klijenata | Arizona Lifts",
     "transformationsDescription": "Rezultati i iskustva klijenata koji treniraju sa Kristinom Arizanović kroz online trening i personalne treninge uživo."
   },

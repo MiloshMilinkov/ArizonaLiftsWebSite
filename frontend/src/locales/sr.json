@@ -1,5 +1,6 @@
 {
   "common": {
+    "notFound": "Stranica nije pronađena",
     "skip": "Pređi na sadržaj",
     "retry": "Pokušaj ponovo"
   },
@@ -36,6 +37,13 @@
     "alt": "Ilustrativna fotografija sportistkinje koja vežba sa bučicama u teretani",
     "slideshow": "Galerija fotografija trenera",
     "trainerPhoto": "Fotografija trenera Arizona Lifts",
+    "photos": {
+      "01-photo": "Kristina Arizanović sa slušalicama pored sprava u teretani",
+      "02-photo": "Kristina u roze opremi za trening prolazi između sprava",
+      "03-photo": "Kristina ispred ogledala pored stalka sa bučicama",
+      "04-photo": "Kristina vodi klijentkinju kroz vežbu sa trakama za suspenzioni trening",
+      "05-photo": "Kristina prolazi pored osvetljenog zida u teretani"
+    },
     "imageUnavailable": "Fotografija trenutno nije dostupna.",
     "previousSlide": "Prethodna fotografija",
     "nextSlide": "Sledeća fotografija",
@@ -104,7 +112,7 @@
   "meta": {
     "home": "Personalni trener Beograd i online trening | Arizona Lifts",
     "description": "Personalni treninzi u Beogradu (Novi Beograd, Zemun) i online trening sa Kristinom Arizanović, licenciranim fitnes trenerom. Plan treninga i ishrane.",
-    "programs": "Personalni treninzi Beograd i online trening | Arizona Lifts",
+    "programs": "Paketi online treninga i treninzi u Beogradu | Arizona Lifts",
     "programsDescription": "Basic, Advanced i Premium paketi online treninga i personalni treninzi uživo u Beogradu (Novi Beograd, Zemun): plan treninga i ishrane i nedeljni check-in.",
     "transformations": "Transformacije i iskustva klijenata | Arizona Lifts",
     "transformationsDescription": "Rezultati i iskustva klijenata koji treniraju sa Kristinom Arizanović kroz online trening i personalne treninge uživo."

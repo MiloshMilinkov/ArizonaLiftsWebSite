@@ -31,7 +31,7 @@ export const heroSlides = [...variants]
       id,
       src: files[0].src,
       srcset: sized.length > 1 ? sized.map((f) => `${f.src} ${f.width}w`).join(', ') : undefined,
-      altKey: 'hero.trainerPhoto',
+      altKey: 'hero.photos.' + id,
       position: 'center',
     }
   })

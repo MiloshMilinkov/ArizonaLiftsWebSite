@@ -43,4 +43,4 @@ MentorshipContact provides Instagram DM and email choices. The email subject use
 
 ## Commands and hosting
 
-Run pnpm dev, pnpm build, pnpm preview, pnpm test, pnpm format, or pnpm format:check from this directory. The root PowerShell scripts now run only the frontend. Deploy dist with an SPA fallback; public/_redirects covers Cloudflare Pages. No runtime secrets or server services are needed. The root README contains deployment settings.
+Run pnpm dev, pnpm build, pnpm preview, pnpm test, pnpm format, or pnpm format:check from this directory. The root PowerShell scripts run only the frontend. Deploy dist to Cloudflare Pages with its generated 404.html and en/404.html intact. Keep public/_redirects for legacy Serbian URLs. Vite preview does not emulate Pages status codes or redirects. No runtime secrets or server services are needed.

@@ -33,7 +33,12 @@ const personalPrograms = computed(() =>
       {{ t('programs.empty') }}
     </p>
     <div v-else class="mentorship-grid">
-      <ProgramCard v-for="program in onlinePrograms" :key="program.id" :program="program" />
+      <ProgramCard
+        v-for="program in onlinePrograms"
+        :key="program.id"
+        :program="program"
+        :top-level="standalone"
+      />
     </div>
   </section>
   <section
@@ -79,6 +84,11 @@ const personalPrograms = computed(() =>
 .mentorship-heading .mentorship-title {
   text-transform: uppercase;
   font-size: clamp(3.25rem, 7vw, 6.5rem);
+}
+@media (max-width: 700px) {
+  .mentorship-heading .mentorship-title {
+    font-size: clamp(2.25rem, 11vw, 3.25rem);
+  }
 }
 .mentorship-heading .program-title p {
   margin-top: 24px;

@@ -3,7 +3,7 @@ import { computed, onMounted, onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { heroSizes, heroSlides, slideIntervalMs } from '@/config/heroSlides'
 
-const { t } = useI18n()
+const { t, te } = useI18n()
 const failed = ref([])
 const slides = computed(() => heroSlides.filter((slide) => !failed.value.includes(slide.id)))
 const index = ref(0)
@@ -31,11 +31,6 @@ function restart() {
       index.value = (index.value + 1) % slides.value.length
     }, slideIntervalMs)
   }
-}
-function move(direction) {
-  if (!slides.value.length) return
-  index.value = (index.value + direction + slides.value.length) % slides.value.length
-  restart()
 }
 function removeFailed(id) {
   failed.value = [...failed.value, id]
@@ -78,7 +73,7 @@ onBeforeUnmount(() => {
         :sizes="slide.srcset && heroSizes"
         :srcset="slide.srcset"
         :src="slide.src"
-        :alt="slideIndex === index ? t(slide.altKey) : ''"
+        :alt="slideIndex === index ? t(te(slide.altKey) ? slide.altKey : 'hero.trainerPhoto') : ''"
         :aria-hidden="slideIndex !== index"
         :class="{ 'slide-active': slideIndex === index }"
         :style="{ objectPosition: slide.position }"

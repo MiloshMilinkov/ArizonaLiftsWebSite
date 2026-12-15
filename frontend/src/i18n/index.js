@@ -1,6 +1,6 @@
 import { createI18n } from 'vue-i18n'
-import en from '@/locales/en.json'
-import sr from '@/locales/sr.json'
+import en from '@/locales/en.json' with { type: 'json' }
+import sr from '@/locales/sr.json' with { type: 'json' }
 import { defaultLocale } from './locale'
 
 // A factory, so each prerendered page gets its own instance.

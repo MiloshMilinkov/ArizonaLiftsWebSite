@@ -24,11 +24,18 @@ defineProps({ standalone: Boolean })
     <section class="client-comments" aria-labelledby="client-comments-title">
       <div class="transformations__heading">
         <span class="eyebrow">{{ t('transformations.commentsEyebrow') }}</span>
-        <h3 id="client-comments-title">{{ t('transformations.commentsTitle') }}</h3>
+        <component :is="standalone ? 'h2' : 'h3'" id="client-comments-title">{{
+          t('transformations.commentsTitle')
+        }}</component>
         <p>{{ t('transformations.commentsDescription') }}</p>
       </div>
       <div class="client-comments__grid">
-        <ClientComment v-for="comment in comments" :key="comment.id" :comment="comment" />
+        <ClientComment
+          v-for="comment in comments"
+          :key="comment.id"
+          :comment="comment"
+          :standalone="standalone"
+        />
       </div>
     </section>
   </section>
@@ -48,10 +55,15 @@ defineProps({ standalone: Boolean })
 .transformations__heading .eyebrow {
   justify-content: center;
 }
-.transformations__heading h2 {
+#transformations-title:is(h2) {
   font-size: clamp(2.8rem, 6vw, 5.5rem);
   margin: 24px 0;
   text-transform: uppercase;
+}
+@media (max-width: 700px) {
+  #transformations-title:is(h2) {
+    font-size: clamp(2rem, 10vw, 2.8rem);
+  }
 }
 .transformations__heading p {
   color: var(--muted);
@@ -68,7 +80,7 @@ defineProps({ standalone: Boolean })
   padding-top: 56px;
   border-top: 1px solid var(--border);
 }
-.client-comments h3 {
+#client-comments-title {
   font-size: clamp(2.4rem, 5vw, 4rem);
   margin: 24px 0;
 }

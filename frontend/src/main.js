@@ -12,11 +12,8 @@ import { createAppRouter } from './router'
 import { languageTags, routeLocale } from './i18n/locale'
 import { siteOrigin } from './config/seo'
 import { applyMetadata, pageMetadata } from './seo/metadata'
-import en from './locales/en.json'
-import sr from './locales/sr.json'
+import { structuredData } from './seo/structuredData'
 import './assets/styles/main.css'
-
-const messages = { en, sr }
 
 const i18n = createAppI18n()
 const router = createAppRouter(createWebHistory(import.meta.env.BASE_URL))
@@ -26,7 +23,19 @@ router.afterEach((to, from, failure) => {
   const locale = routeLocale(to.params)
   i18n.global.locale.value = locale
   document.documentElement.lang = languageTags[locale]
-  applyMetadata(pageMetadata(siteOrigin, locale, to.name, messages[locale].meta))
+  // The initial production response already contains these tags. Hash changes keep them.
+  if (from.name === to.name && routeLocale(from.params) === locale) return
+  if (!from.name && document.head.querySelector('[data-page]')) return
+  const { meta, common } = i18n.global.getLocaleMessage(locale)
+  if (to.name === 'notFound') {
+    applyMetadata(siteOrigin, { title: common.notFound, noindex: true })
+    return
+  }
+  applyMetadata(
+    siteOrigin,
+    pageMetadata(siteOrigin, locale, to.name, meta),
+    structuredData(siteOrigin, locale, to.name),
+  )
 })
 
 // Built pages arrive prerendered (build/prerender.js), so hydrate them; the dev server sends an empty #app.

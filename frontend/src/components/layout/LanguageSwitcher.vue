@@ -8,6 +8,7 @@ const { t, locale } = useI18n()
 const languageNames = { en: 'English', sr: 'Srpski' }
 
 function languageRoute(language) {
+  if (route.name === 'notFound') return { name: 'home', params: localeParams(language) }
   return {
     name: route.name,
     params: { ...route.params, ...localeParams(language) },

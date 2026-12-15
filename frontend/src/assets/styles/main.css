@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700&display=swap');
+@import './fonts.css';
 @import './tokens.css';
 
 :root {
@@ -610,8 +610,9 @@ footer {
     gap: 30px;
     padding: 50px 6%;
   }
+  h1,
   h2 {
-    font-size: 2.6rem;
+    font-size: clamp(2rem, 10vw, 2.6rem);
   }
   .footer-top {
     align-items: start;
@@ -624,9 +625,6 @@ footer {
   }
   .program-heading {
     padding-top: 40px;
-  }
-  .program-title h1 {
-    font-size: 3.9rem;
   }
   .program-grid {
     grid-template-columns: 1fr;

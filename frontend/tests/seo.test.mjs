@@ -67,12 +67,60 @@ test('prerendered head tags carry the page language, escape text and embed safe 
   })
   const head = headHtml(siteOrigin, meta, { text: '</script><script>alert(1)</script>' })
   assert.ok(head.includes('<title>A &quot;quoted&quot; &lt;title&gt; &amp; more</title>'))
-  assert.ok(head.includes('<link rel="canonical" href="' + siteOrigin + '/programs" />'))
+  assert.ok(head.includes('<link rel="canonical" href="' + siteOrigin + '/programs"'))
   assert.ok(head.includes('hreflang="en" href="' + siteOrigin + '/en/programs"'))
   assert.ok(head.includes('property="og:locale" content="sr_RS"'))
   assert.ok(head.includes('property="og:url" content="' + siteOrigin + '/programs"'))
+  assert.ok(
+    head.includes('name="twitter:title" content="A &quot;quoted&quot; &lt;title&gt; &amp; more"'),
+  )
+  assert.ok(head.includes('name="twitter:image" content="' + siteOrigin + '/og-image.jpg"'))
   assert.ok(!head.includes('</script><script>'))
   assert.equal((head.match(/<\/script>/g) || []).length, 1)
+})
+
+test('localized breadcrumbs follow the page hierarchy and FAQs match the programs copy', () => {
+  for (const locale of ['sr', 'en']) {
+    const { faq } = JSON.parse(
+      readFileSync(new URL('../src/content/coaching.' + locale + '.json', import.meta.url)),
+    )
+    for (const page of pages) {
+      const graph = structuredData(siteOrigin, locale, page)['@graph']
+      const organization = graph.find((node) => node['@type'] === 'Organization')
+      assert.equal(organization.name, 'Arizona Lifts')
+      assert.equal(
+        graph.find((node) => node['@type'] === 'WebSite').publisher['@id'],
+        organization['@id'],
+      )
+      const { breadcrumb, hasPart } = graph.find((node) => node['@type'] === 'WebPage')
+      if (page === 'home') assert.equal(breadcrumb, undefined)
+      else {
+        assert.equal(breadcrumb['@type'], 'BreadcrumbList')
+        assert.deepEqual(
+          breadcrumb.itemListElement.map(({ position, item }) => [position, item]),
+          [
+            [1, siteOrigin + localePath(locale)],
+            [2, siteOrigin + localePath(locale, page)],
+          ],
+        )
+      }
+      if (page !== 'programs') assert.equal(hasPart, undefined)
+      else {
+        assert.equal(hasPart['@type'], 'FAQPage')
+        assert.deepEqual(
+          hasPart.mainEntity.map((item) => [item.name, item.acceptedAnswer.text]),
+          faq.map(({ q, a }) => [q, a]),
+        )
+      }
+    }
+  }
+})
+
+test('missing pages are excluded from indexing and have no canonical or structured data', () => {
+  const head = headHtml(siteOrigin, { title: 'Page not found', noindex: true })
+  assert.match(head, /name="robots" content="noindex"/)
+  assert.doesNotMatch(head, /canonical|ld\+json|hreflang/)
+  assert.doesNotMatch(sitemapXml(siteOrigin), /404/)
 })
 
 test('structured data describes Kristina, her credential and services in Serbia, per language', () => {

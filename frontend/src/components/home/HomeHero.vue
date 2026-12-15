@@ -46,6 +46,9 @@ import HeroSlideshow from './HeroSlideshow.vue'
 }
 
 @media (max-width: 700px) {
+  .hero-heading {
+    font-size: clamp(2.5rem, 15.5cqw, 4rem);
+  }
   .hero-program-cta {
     display: flex;
     width: 100%;

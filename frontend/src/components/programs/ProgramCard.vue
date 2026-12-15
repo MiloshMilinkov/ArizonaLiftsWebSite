@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 import MentorshipContact from './MentorshipContact.vue'
 
-defineProps({ program: { type: Object, required: true } })
+defineProps({ program: { type: Object, required: true }, topLevel: Boolean })
 </script>
 
 <template>
@@ -19,7 +19,9 @@ defineProps({ program: { type: Object, required: true } })
     <header class="mentorship-card__header">
       <div>
         <span class="mentorship-card__category">{{ program.category }}</span>
-        <h2 :id="'program-' + program.id">{{ program.name }}</h2>
+        <component :is="topLevel ? 'h2' : 'h3'" :id="'program-' + program.id">{{
+          program.name
+        }}</component>
       </div>
       <span class="mentorship-card__symbol" aria-hidden="true"
         ><component
@@ -70,7 +72,8 @@ defineProps({ program: { type: Object, required: true } })
   letter-spacing: 0.1em;
   margin-bottom: 12px;
 }
-.mentorship-card h2 {
+.mentorship-card :is(h2, h3) {
+  margin: 0;
   font-size: clamp(2rem, 2.8vw, 3rem);
   text-transform: uppercase;
 }

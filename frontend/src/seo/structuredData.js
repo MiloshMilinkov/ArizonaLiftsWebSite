@@ -1,5 +1,9 @@
 import { socialLinks, contactLinks } from '../config/site.js'
 import { localePath } from '../i18n/locale.js'
+import en from '../locales/en.json' with { type: 'json' }
+import sr from '../locales/sr.json' with { type: 'json' }
+import coachingEn from '../content/coaching.en.json' with { type: 'json' }
+import coachingSr from '../content/coaching.sr.json' with { type: 'json' }
 
 const copy = {
   sr: {
@@ -48,6 +52,40 @@ export function structuredData(origin, locale, page) {
   const text = copy[language]
   const id = (fragment) => origin + '/#' + fragment
   const pageUrl = origin + localePath(language, page)
+  const { nav, meta } = language === 'en' ? en : sr
+  const { faq } = language === 'en' ? coachingEn : coachingSr
+  const webPage = {
+    '@type': 'WebPage',
+    '@id': pageUrl + '#webpage',
+    name: meta[page],
+    url: pageUrl,
+    inLanguage: language === 'en' ? 'en' : 'sr-Latn',
+    isPartOf: { '@id': id('website') },
+    about: { '@id': id('kristina') },
+  }
+  if (page !== 'home') {
+    webPage.breadcrumb = {
+      '@type': 'BreadcrumbList',
+      itemListElement: ['home', page].map((name, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: nav[name],
+        item: origin + localePath(language, name),
+      })),
+    }
+  }
+  // The same questions are also on home. Mark up only the programs FAQ per language.
+  if (page === 'programs') {
+    webPage.hasPart = {
+      '@type': 'FAQPage',
+      '@id': pageUrl + '#faq-title',
+      mainEntity: faq.map(({ q, a }) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      })),
+    }
+  }
   const serbia = { '@type': 'Country', name: 'Serbia' }
   const belgrade = {
     '@type': 'City',
@@ -82,25 +120,28 @@ export function structuredData(origin, locale, page) {
         url: origin + '/',
         name: 'Arizona Lifts',
         inLanguage: ['sr-Latn', 'en'],
-        publisher: { '@id': id('kristina') },
+        publisher: { '@id': id('organization') },
       },
+      webPage,
       {
-        '@type': 'WebPage',
-        '@id': pageUrl + '#webpage',
-        url: pageUrl,
-        inLanguage: language === 'en' ? 'en' : 'sr-Latn',
-        isPartOf: { '@id': id('website') },
-        about: { '@id': id('kristina') },
+        '@type': 'Organization',
+        '@id': id('organization'),
+        name: 'Arizona Lifts',
+        url: origin + '/',
+        email: contactLinks.email,
+        areaServed: serbia,
+        sameAs: Object.values(socialLinks),
       },
       {
         '@type': 'Person',
         '@id': id('kristina'),
         name: 'Kristina Arizanović',
-        alternateName: 'Arizona Lifts',
+        worksFor: { '@id': id('organization') },
+        sameAs: Object.values(socialLinks),
         jobTitle: text.jobTitle,
         url: origin + '/',
         image: origin + '/og-image.jpg',
-        email: 'mailto:' + contactLinks.email,
+        email: contactLinks.email,
         workLocation: belgrade,
         knowsLanguage: ['sr', 'en'],
         knowsAbout: text.knowsAbout,
@@ -113,7 +154,6 @@ export function structuredData(origin, locale, page) {
           { '@type': 'Offer', itemOffered: { '@id': id('online-' + language) } },
           { '@type': 'Offer', itemOffered: { '@id': id('personal-' + language) } },
         ],
-        sameAs: Object.values(socialLinks),
       },
       service('online', 'Online personal training', serbia),
       service('personal', 'Personal training', belgradeAreas),

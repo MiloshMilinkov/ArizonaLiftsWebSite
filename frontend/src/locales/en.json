@@ -1,5 +1,6 @@
 {
   "common": {
+    "notFound": "Page not found",
     "skip": "Skip to content",
     "retry": "Try again"
   },
@@ -36,6 +37,13 @@
     "alt": "Stock photograph of an athlete training with dumbbells in a gym",
     "slideshow": "Trainer photo slideshow",
     "trainerPhoto": "Arizona Lifts trainer photo",
+    "photos": {
+      "01-photo": "Kristina Arizanović wearing headphones beside the gym equipment",
+      "02-photo": "Kristina walking between the weight machines in a pink training set",
+      "03-photo": "Kristina facing the mirror by the dumbbell rack",
+      "04-photo": "Kristina coaching a client through a suspension strap exercise",
+      "05-photo": "Kristina walking past the illuminated wall in the gym"
+    },
     "imageUnavailable": "The photo is currently unavailable.",
     "previousSlide": "Previous photo",
     "nextSlide": "Next photo",
@@ -104,7 +112,7 @@
   "meta": {
     "home": "Personal Trainer Belgrade & Online Coaching | Arizona Lifts",
     "description": "Personal training in Belgrade (New Belgrade, Zemun) and online fitness coaching with Kristina Arizanović. Plans for strength, weight loss and lasting habits.",
-    "programs": "Personal Training Belgrade & Online Coaching | Arizona Lifts",
+    "programs": "Online Coaching Plans & Training in Belgrade | Arizona Lifts",
     "programsDescription": "Basic, Advanced and Premium online coaching packages and in-person training in Belgrade (New Belgrade, Zemun): training and nutrition plans, weekly check-ins.",
     "transformations": "Client Transformations & Reviews | Arizona Lifts",
     "transformationsDescription": "Results and experiences from clients training with Kristina Arizanović through online coaching and in-person personal training."

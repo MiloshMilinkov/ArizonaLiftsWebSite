@@ -1,6 +1,7 @@
 import { createRouter } from 'vue-router'
 import JourneyView from '@/views/JourneyView.vue'
 import SectionPage from '@/views/SectionPage.vue'
+import NotFoundView from '@/views/NotFoundView.vue'
 import { routeLocale } from '@/i18n/locale'
 
 const routes = [
@@ -28,7 +29,7 @@ const routes = [
     component: SectionPage,
     props: { section: 'transformations' },
   },
-  { path: '/:pathMatch(.*)*', redirect: '/' },
+  { path: '/:locale(en)?/:pathMatch(.*)*', name: 'notFound', component: NotFoundView },
 ]
 
 function scrollBehavior(to, from, savedPosition) {

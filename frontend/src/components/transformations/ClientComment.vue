@@ -1,19 +1,18 @@
 <script setup>
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-const props = defineProps({ comment: { type: Object, required: true } })
+const props = defineProps({ comment: { type: Object, required: true }, standalone: Boolean })
 const { t, locale } = useI18n()
 const copy = computed(() => props.comment[locale.value] || props.comment.en)
 </script>
 <template>
   <article class="client-comment">
-    <h4>{{ copy.title }}</h4>
+    <component :is="standalone ? 'h3' : 'h4'">{{ copy.title }}</component>
     <img
       :src="comment.image"
       :width="comment.width"
       :height="comment.height"
       :alt="t('transformations.commentImageAlt', { title: copy.title })"
-      lang="sr-Latn"
       loading="lazy"
       decoding="async"
     />
@@ -38,6 +37,7 @@ const copy = computed(() => props.comment[locale.value] || props.comment.en)
   border: 1px solid var(--border);
   border-radius: 18px;
 }
+h3,
 h4 {
   font-size: 1.6rem;
   margin: 0 0 20px;

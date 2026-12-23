@@ -138,7 +138,7 @@ onBeforeUnmount(() => {
 }
 @media (max-width: 700px) {
   .hero-slideshow {
-    height: clamp(260px, 42svh, 430px);
+    height: clamp(230px, 42svh - 30px, 400px);
   }
   .image-label {
     left: 20px;

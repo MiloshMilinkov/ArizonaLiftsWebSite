@@ -60,6 +60,24 @@ test('Serbian titles use the words people search for', () => {
     assert.doesNotMatch(readFileSync(new URL('../src/' + file, import.meta.url), 'utf8'), /onlajn/i)
 })
 
+test('home descriptions repeat the facts shown on the page', () => {
+  for (const locale of ['sr', 'en']) {
+    const { facts, meta } = JSON.parse(
+      readFileSync(new URL('../src/locales/' + locale + '.json', import.meta.url)),
+    )
+    for (const fact of ['people', 'years'])
+      assert.ok(meta.description.includes(facts[fact].value), locale + ' ' + fact)
+  }
+})
+
+test('every icon linked from index.html exists', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
+  const icons = [...html.matchAll(/rel="(?:apple-touch-)?icon" href="([^"]+)"/g)]
+  assert.equal(icons.length, 4)
+  for (const [, href] of icons)
+    assert.ok(readFileSync(new URL('../public' + href, import.meta.url)).length, href)
+})
+
 test('prerendered head tags carry the page language, escape text and embed safe JSON-LD', () => {
   const meta = pageMetadata(siteOrigin, 'sr', 'programs', {
     programs: 'A "quoted" <title> & more',
@@ -88,6 +106,7 @@ test('localized breadcrumbs follow the page hierarchy and FAQs match the program
       const graph = structuredData(siteOrigin, locale, page)['@graph']
       const organization = graph.find((node) => node['@type'] === 'Organization')
       assert.equal(organization.name, 'Arizona Lifts')
+      assert.equal(graph.find((node) => node['@type'] === 'WebSite').alternateName, 'ArizonaLifts')
       assert.equal(
         graph.find((node) => node['@type'] === 'WebSite').publisher['@id'],
         organization['@id'],

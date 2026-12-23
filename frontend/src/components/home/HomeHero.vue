@@ -54,7 +54,8 @@ onBeforeUnmount(() => {
 .hero-heading {
   font-family: var(--font-heading);
   font-weight: 400;
-  font-size: clamp(5.25rem, 10cqw, 6.25rem);
+  /* The longest line needs about 6.2em, so 15.5cqw keeps each phrase on one line. */
+  font-size: clamp(2.5rem, 15.5cqw, 5.25rem);
   line-height: 1.14;
   letter-spacing: 0;
   overflow-wrap: normal;

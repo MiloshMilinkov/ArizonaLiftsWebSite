@@ -48,8 +48,8 @@
     "imageUnavailable": "Fotografija trenutno nije dostupna.",
     "previousSlide": "Prethodna fotografija",
     "nextSlide": "Sledeća fotografija",
-    "pause": "Pauza",
-    "play": "Pokreni"
+    "pause": "Pauziraj fotografije",
+    "play": "Pokreni fotografije"
   },
   "home": {
     "mindset": "NAČIN RAZMIŠLJANJA",
@@ -153,7 +153,7 @@
   },
   "nutrition": {
     "title": "O smernicama za ishranu",
-    "short": "Kristina je fitnes trener, nije nutricionista ni dijetetičar. Planovi ishrane i smernice služe kao edukativna podrška opštem fitnesu, a ne kao medicinski saveti o ishrani.",
+    "short": "Fitnes trener sam, a ne nutricionista ni dijetetičar. Planovi ishrane i smernice služe kao edukativna podrška opštem fitnesu, a ne kao medicinski saveti o ishrani.",
     "detail": "Ne zamenjuju savet kvalifikovanog stručnjaka za ishranu ili lekara. Ako imaš zdravstveno stanje, alergije na hranu ili posebne potrebe u ishrani, posavetuj se sa odgovarajućim stručnjakom pre promene ishrane.",
     "button": "Napomena",
     "close": "Zatvori napomenu"

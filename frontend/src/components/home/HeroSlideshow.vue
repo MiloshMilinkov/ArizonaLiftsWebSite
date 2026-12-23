@@ -1,5 +1,6 @@
 <script setup>
 import { computed, onMounted, onBeforeUnmount, ref, watch } from 'vue'
+import { Pause, Play } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
 import { heroSizes, heroSlides, slideIntervalMs } from '@/config/heroSlides'
 
@@ -32,6 +33,10 @@ function restart() {
     }, slideIntervalMs)
   }
 }
+// Only a real mouse hover pauses. A tap also fires enter, and would then block the play button.
+function hover(event) {
+  if (event.pointerType === 'mouse') hovered.value = event.type === 'pointerenter'
+}
 function removeFailed(id) {
   failed.value = [...failed.value, id]
   index.value = 0
@@ -62,8 +67,8 @@ onBeforeUnmount(() => {
   <figure
     class="hero-image hero-slideshow"
     :aria-label="t('hero.slideshow')"
-    @mouseenter="hovered = true"
-    @mouseleave="hovered = false"
+    @pointerenter="hover"
+    @pointerleave="hover"
   >
     <template v-for="(slide, slideIndex) in slides" :key="slide.id">
       <img
@@ -88,6 +93,16 @@ onBeforeUnmount(() => {
       >
     </div>
     <figcaption v-if="activeSlide?.captionKey">{{ t(activeSlide.captionKey) }}</figcaption>
+    <button
+      v-if="slides.length > 1"
+      type="button"
+      class="slideshow-toggle"
+      :aria-label="paused ? t('hero.play') : t('hero.pause')"
+      @click="paused = !paused"
+    >
+      <Play v-if="paused" :size="20" aria-hidden="true" focusable="false" />
+      <Pause v-else :size="20" aria-hidden="true" focusable="false" />
+    </button>
   </figure>
 </template>
 
@@ -98,6 +113,28 @@ onBeforeUnmount(() => {
 }
 .hero-slideshow img.slide-active {
   opacity: 1;
+}
+.slideshow-toggle {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #fff8f366;
+  border-radius: 50%;
+  background: #302028b3;
+  color: var(--on-dark);
+}
+.slideshow-toggle:hover {
+  background: var(--ink);
+}
+.slideshow-toggle:focus-visible {
+  outline-color: var(--accent);
+  outline-offset: 2px;
 }
 @media (max-width: 700px) {
   .hero-slideshow {

@@ -8,19 +8,22 @@ Vue 3 with Composition API, Vue Router, Vue I18n, and Vite. This is a static sit
 
 ```text
 src/
-  assets/         Hero images, shared styles, and design tokens
-  components/     Home, layout, and mentorship components
-  composables/    useSiteContent: reactive localized content
-  config/         Social links and slideshow configuration
-  content/        English/Serbian profile and mentorship records
-  i18n/           Language registration and preference handling
-  locales/        English/Serbian UI translations
-  router/         Locale-aware routes and metadata
-  views/          HomeView and ProgramsView
-  App.vue         Application shell
-  main.js         Bootstrap
-public/           Favicon and static host SPA redirects
-tests/            Language and content regression checks
+  assets/           Hero images, shared styles, and design tokens
+  components/       Home, layout, programs, transformations, and common components
+  composables/      Localized content, active section, and hero button state
+  config/           Contact and social links, social posts, slideshow, site origin
+  content/          Profile, packages, coaching copy, client photos and messages
+  i18n/             Language registration and localized paths
+  locales/          English/Serbian UI translations
+  router/           Locale-aware routes
+  seo/              Page metadata and structured data
+  views/            JourneyView (home), SectionPage (programs, transformations), NotFoundView
+  App.vue           Application shell
+  main.js           Browser entry; hydrates the prerendered page
+  entry-server.js   Entry for the prerender build
+build/              Prerendering, sitemap, and robots.txt
+public/             Fonts, icons, images, and Cloudflare Pages redirects and headers
+tests/              Content, language, image, SEO, and social feed checks
 ```
 
 ## Conventions
@@ -31,13 +34,13 @@ Use PascalCase for Vue components, camelCase for JS modules, and lowercase direc
 
 Edit content/en.json and content/sr.json for the trainer profile and mentorship records. UI labels remain in locales/en.json and locales/sr.json. These are different types of content, both owned by the frontend. useSiteContent exposes computed profile/programs; switching locale changes them synchronously without fetching.
 
-Keep program IDs and type fields identical across languages: online contains Basic and Premium, personal contains the 1:1 offering. Basic contains eleven benefits; Premium adds nutrition-habit guidance and a monthly 30-minute video consultation. Prices are intentionally omitted.
+Keep program IDs and type fields identical across languages: online contains Basic, Advanced, and Premium, personal contains the 1:1 offering. Advanced adds messaging, nutrition-habit guidance, and a monthly 30-minute video consultation to Basic, and Premium adds one in-person session to Advanced. Prices are intentionally omitted.
 
 Serbian is the default and lives at the bare URLs (/, /programs, /transformations); English lives under /en. Old /sr URLs redirect permanently to the bare ones (`public/_redirects` and the router). The URL alone decides the language. Serbian uses Latin script. Unknown content locales fall back to English. Adding a language requires content, UI translations, locale registration, route support, and a language-switch option.
 
 ## Slideshow and contact
 
-Add numbered photos under assets/images/hero. Photos rotate every five seconds, pause on hover or when the tab is hidden, and respect reduced-motion preferences. Failed images are skipped. Images fill a stable frame with cropping. Changing photos requires a production rebuild.
+Add numbered photos under assets/images/hero. Photos rotate every five seconds, pause on mouse hover, with the pause button, or when the tab is hidden, and respect reduced-motion preferences. Failed images are skipped. Images fill a stable frame with cropping. Changing photos requires a production rebuild.
 
 MentorshipContact shows an Instagram DM button with an email link below it. The email subject uses the selected package and language. Messages are sent by the visitor's external app, never by this website.
 

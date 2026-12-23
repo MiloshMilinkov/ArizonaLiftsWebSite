@@ -1,6 +1,6 @@
 // Runs after the client and server builds: writes one HTML file per page, so search engines
 // and link previews get that page's language, title, description and content without running JS.
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { headHtml, normalizeOrigin, pageMetadata } from '../src/seo/metadata.js'
@@ -19,6 +19,21 @@ function replaceOnce(html, pattern, replacement) {
   const matches = html.match(new RegExp(pattern.source, 'g')) || []
   if (matches.length !== 1) throw new Error('Prerender: expected one match for ' + pattern)
   return html.replace(pattern, () => replacement)
+}
+
+// Serbian headings and text need š, đ, č, ć and ž, which are in separate font files. Without a
+// preload the browser finds them only after the CSS, and those letters flash in a fallback font.
+const languageFonts = {
+  sr: ['/fonts/anton-v27-latin-ext.woff2', '/fonts/dm-sans-v17-latin-ext.woff2'],
+  en: [],
+}
+function fontPreloads(locale) {
+  return languageFonts[locale].map((href) => {
+    if (!existsSync(join(dist, href))) throw new Error('Prerender: missing font ' + href)
+    return (
+      '<link rel="preload" href="' + href + '" as="font" type="font/woff2" crossorigin />\n    '
+    )
+  })
 }
 
 // Cloudflare Pages serves /en from en.html and /en/programs from en/programs.html.
@@ -51,7 +66,7 @@ for (const locale of ['sr', 'en']) {
     html = replaceOnce(
       html,
       /<!-- seo-head -->[\s\S]*?<!-- \/seo-head -->/,
-      headHtml(origin, metadata, graph),
+      fontPreloads(locale).join('') + headHtml(origin, metadata, graph),
     )
     html = replaceOnce(html, /<div id="app"><\/div>/, '<div id="app">' + app + '</div>')
     // Vue hydrates <Teleport to="body"> content from the start of <body>.

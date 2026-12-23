@@ -48,8 +48,8 @@
     "imageUnavailable": "The photo is currently unavailable.",
     "previousSlide": "Previous photo",
     "nextSlide": "Next photo",
-    "pause": "Pause",
-    "play": "Play"
+    "pause": "Pause photos",
+    "play": "Play photos"
   },
   "home": {
     "mindset": "THE MINDSET",
@@ -153,7 +153,7 @@
   },
   "nutrition": {
     "title": "About nutrition guidance",
-    "short": "Kristina is a fitness trainer, not a nutritionist or dietitian. Meal plans and nutrition guidance are educational support for general fitness, not medical nutrition advice.",
+    "short": "I am a fitness trainer, not a nutritionist or dietitian. Meal plans and nutrition guidance are educational support for general fitness, not medical nutrition advice.",
     "detail": "They do not replace advice from a qualified nutrition professional or doctor. If you have a medical condition, food allergies, or special dietary needs, consult an appropriately qualified professional before making dietary changes.",
     "button": "Disclaimer",
     "close": "Close disclaimer"

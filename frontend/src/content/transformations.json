@@ -1,65 +1,5 @@
 [
   {
-    "id": "transformation-1",
-    "image": "/images/transformations/transformation-01.webp",
-    "en": {
-      "alt": "Client progress comparison in two photos"
-    },
-    "sr": {
-      "alt": "Poređenje napretka klijentkinje na dve fotografije"
-    },
-    "width": 769,
-    "height": 1950
-  },
-  {
-    "id": "transformation-2",
-    "image": "/images/transformations/transformation-02.webp",
-    "en": {
-      "alt": "Client training progress with dumbbells"
-    },
-    "sr": {
-      "alt": "Napredak klijentkinje tokom treninga sa bučicama"
-    },
-    "width": 972,
-    "height": 2027
-  },
-  {
-    "id": "transformation-3",
-    "image": "/images/transformations/transformation-03.webp",
-    "en": {
-      "alt": "One-month mentorship progress collage"
-    },
-    "sr": {
-      "alt": "Kolaž napretka tokom mesec dana mentorstva"
-    },
-    "width": 440,
-    "height": 749
-  },
-  {
-    "id": "transformation-4",
-    "image": "/images/transformations/transformation-04.webp",
-    "en": {
-      "alt": "Client progress comparison from behind"
-    },
-    "sr": {
-      "alt": "Poređenje napretka klijentkinje otpozadi"
-    },
-    "width": 366,
-    "height": 636
-  },
-  {
-    "id": "transformation-5",
-    "image": "/images/transformations/transformation-05.webp",
-    "en": {
-      "alt": "Client feedback with progress photos"
-    },
-    "sr": {
-      "alt": "Utisak klijentkinje uz fotografije napretka"
-    },
-    "width": 1000,
-    "height": 1652
-  },
-  {
     "id": "transformation-6",
     "image": "/images/transformations/transformation-06.webp",
     "en": {
@@ -70,19 +10,6 @@
     },
     "width": 1000,
     "height": 1070
-  },
-  {
-    "id": "transformation-7",
-    "image": "/images/transformations/transformation-07.webp",
-    "source": "WhatsApp Image 2026-09-08 at 12.17.32 AM.jpeg",
-    "en": {
-      "alt": "Side-by-side progress photos after one month of mentorship"
-    },
-    "sr": {
-      "alt": "Uporedne fotografije napretka nakon mesec dana mentorstva"
-    },
-    "width": 423,
-    "height": 744
   },
   {
     "id": "transformation-8",
@@ -98,6 +25,55 @@
     "height": 1000
   },
   {
+    "id": "transformation-3",
+    "image": "/images/transformations/transformation-03.webp",
+    "en": {
+      "alt": "One-month mentorship progress collage"
+    },
+    "sr": {
+      "alt": "Kolaž napretka tokom mesec dana mentorstva"
+    },
+    "width": 440,
+    "height": 749
+  },
+  {
+    "id": "transformation-5",
+    "image": "/images/transformations/transformation-05-pair.webp",
+    "en": {
+      "alt": "Side-by-side progress photos in jeans after one month"
+    },
+    "sr": {
+      "alt": "Uporedne fotografije napretka u farmerkama nakon mesec dana"
+    },
+    "width": 976,
+    "height": 484
+  },
+  {
+    "id": "transformation-2",
+    "image": "/images/transformations/transformation-02.webp",
+    "en": {
+      "alt": "Client training progress with dumbbells"
+    },
+    "sr": {
+      "alt": "Napredak klijentkinje tokom treninga sa bučicama"
+    },
+    "width": 972,
+    "height": 2027
+  },
+  {
+    "id": "transformation-7",
+    "image": "/images/transformations/transformation-07.webp",
+    "source": "WhatsApp Image 2026-09-08 at 12.17.32 AM.jpeg",
+    "en": {
+      "alt": "Side-by-side progress photos after one month of mentorship"
+    },
+    "sr": {
+      "alt": "Uporedne fotografije napretka nakon mesec dana mentorstva"
+    },
+    "width": 423,
+    "height": 744
+  },
+  {
     "id": "transformation-9",
     "image": "/images/transformations/transformation-09.webp",
     "source": "WhatsApp Image 2026-09-08 at 12.21.40 AM.jpeg",
@@ -109,5 +85,29 @@
     },
     "width": 1000,
     "height": 1778
+  },
+  {
+    "id": "transformation-4",
+    "image": "/images/transformations/transformation-04.webp",
+    "en": {
+      "alt": "Client progress comparison from behind"
+    },
+    "sr": {
+      "alt": "Poređenje napretka klijentkinje otpozadi"
+    },
+    "width": 366,
+    "height": 636
+  },
+  {
+    "id": "transformation-1",
+    "image": "/images/transformations/transformation-01-pair.webp",
+    "en": {
+      "alt": "Client progress comparison in two photos"
+    },
+    "sr": {
+      "alt": "Poređenje napretka klijentkinje na dve fotografije"
+    },
+    "width": 1000,
+    "height": 732
   }
 ]

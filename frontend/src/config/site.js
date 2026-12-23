@@ -7,3 +7,7 @@ export const contactLinks = Object.freeze({
   instagramMessage: 'https://ig.me/m/arizonalifts/',
   email: 'arizonalifts@gmail.com',
 })
+
+export function emailLink(subject) {
+  return 'mailto:' + contactLinks.email + '?subject=' + encodeURIComponent(subject)
+}

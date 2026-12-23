@@ -8,6 +8,7 @@
     "home": "Home",
     "programs": "Programs & mentorship",
     "talk": "Let’s talk",
+    "talkShort": "Message me",
     "label": "Main navigation",
     "menu": "Menu",
     "close": "Close",
@@ -26,7 +27,7 @@
     "line1": "Your pace.",
     "line2": "My support.",
     "line3": "Your progress.",
-    "description": "Personal training in Belgrade (New Belgrade and Zemun) and online fitness coaching with Kristina Arizanović. Build strength, work towards weight-loss goals and grow your confidence with a personalized training plan and weekly check-ins.",
+    "description": "Personal training in Belgrade (New Belgrade and Zemun) and online fitness coaching with Kristina Arizanović. A plan made for you, for strength, weight loss and confidence.",
     "program": "Find your program",
     "about": "Get to know me",
     "purpose": "STRENGTH WITH PURPOSE",
@@ -51,10 +52,6 @@
     "play": "Play"
   },
   "home": {
-    "values": "Training values",
-    "stronger": "STRONGER EVERY DAY",
-    "progress": "PROGRESS OVER PERFECTION",
-    "pace": "YOUR PACE. YOUR POWER.",
     "mindset": "THE MINDSET",
     "more": "More than a workout.",
     "commitment": "A commitment to",
@@ -62,6 +59,27 @@
     "explore": "Explore ways to train",
     "loading": "Loading the introduction…",
     "error": "The trainer introduction is unavailable right now."
+  },
+  "facts": {
+    "label": "Experience and license",
+    "people": {
+      "value": "100+",
+      "text": "people helped to build strength and confidence"
+    },
+    "years": {
+      "value": "3+",
+      "text": "years as a fitness trainer"
+    },
+    "licence": {
+      "value": "Licensed",
+      "text": "certified through Serbia’s fitness and recreation federation"
+    }
+  },
+  "results": {
+    "title": "My clients’ results",
+    "quoteSource": "Client message, translated from Serbian",
+    "all": "See all results",
+    "note": "Results vary from person to person."
   },
   "social": {
     "eyebrow": "FOLLOW ALONG",
@@ -95,7 +113,6 @@
     "error": "We couldn’t load the programs. Please try again, or get in touch on Instagram.",
     "empty": "New programs are on the way. Get in touch on Instagram to learn more.",
     "for": "Who is this for?",
-    "ask": "Ask about mentorship",
     "personalTitle": "In-person personal training",
     "personalDescription": "Train alongside me with a plan tailored to your experience and goals. During in-person sessions, I guide your exercise technique and help you build confidence with strength training. We train in Belgrade, in New Belgrade and Zemun: at Gym Plus, or by arrangement at another gym such as Mega Gym or Iron Republic. Contact me to book a time.",
     "recommended": "Recommended"
@@ -104,10 +121,12 @@
     "fit": "LET’S FIND YOUR FIT",
     "start": "Not sure where to start?",
     "goals": "Share your goals and find your next step together.",
-    "talk": "Let’s talk on Instagram",
     "instagramMessage": "Message on Instagram",
-    "emailArizona": "Email Arizona",
-    "emailSubject": "Mentorship inquiry — {program}"
+    "email": "Send an email",
+    "emailSubject": "Mentorship inquiry — {program}",
+    "generalSubject": "Training inquiry",
+    "resultsTitle": "Ready to start too?",
+    "resultsText": "Tell me your goal and where you train now. We’ll choose the next step together."
   },
   "meta": {
     "home": "Personal Trainer Belgrade & Online Coaching | Arizona Lifts",
@@ -128,10 +147,9 @@
     "commentPlaceholder": "Client comments and experiences will appear here soon.",
     "commentsEyebrow": "IN THEIR OWN WORDS",
     "commentsTitle": "What clients say",
-    "commentsDescription": "A few experiences shared by clients along the way.",
+    "commentsDescription": "A few experiences shared by clients along the way, translated from Serbian.",
     "commentImageAlt": "Original client message: {title}",
-    "readTranslation": "Read the English translation",
-    "readTranscript": "Read the message"
+    "showOriginal": "Show the full message"
   },
   "nutrition": {
     "title": "About nutrition guidance",

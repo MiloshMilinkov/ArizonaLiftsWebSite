@@ -8,7 +8,8 @@ import { useRoute } from 'vue-router'
 import SiteBrand from './SiteBrand.vue'
 import LanguageSwitcher from './LanguageSwitcher.vue'
 import { activeSection } from '@/composables/useActiveSection'
-import { socialLinks } from '@/config/site'
+import { heroCtaVisible } from '@/composables/useHeroCta'
+import { contactLinks } from '@/config/site'
 
 const open = ref(false)
 const header = ref(null)
@@ -70,10 +71,18 @@ watch(
           >{{ t('nav.' + section) }}</a
         >
       </RouterLink>
-      <a class="nav-cta" :href="socialLinks.instagram" target="_blank" rel="noopener noreferrer"
-        >{{ t('nav.talk') }} <MessageCircle class="ui-icon" aria-hidden="true" focusable="false"
-      /></a>
     </nav>
+    <!-- Outside the nav, so it stays visible when the menu is collapsed; on phones it floats. -->
+    <a
+      class="nav-cta"
+      :class="{ 'nav-cta--waiting': route.name === 'home' && heroCtaVisible }"
+      :href="contactLinks.instagramMessage"
+      target="_blank"
+      rel="noopener noreferrer"
+      ><span class="nav-cta__full">{{ t('nav.talk') }}</span
+      ><span class="nav-cta__short">{{ t('nav.talkShort') }}</span>
+      <MessageCircle class="ui-icon" aria-hidden="true" focusable="false"
+    /></a>
     <LanguageSwitcher />
   </header>
 </template>
@@ -152,8 +161,55 @@ watch(
     background: var(--rose);
     font-weight: 700;
   }
-  .header > nav > a:not(.nav-cta):hover {
+  .header > nav > a:hover {
     background: var(--sand);
+  }
+}
+.nav-cta {
+  font-size: 0.9rem;
+}
+@media (min-width: 1101px) {
+  .nav-cta {
+    margin-left: 14px;
+  }
+}
+.nav-cta span {
+  margin-left: 0;
+}
+.nav-cta__short {
+  display: none;
+}
+@media (max-width: 700px) {
+  .nav-cta__full {
+    display: none;
+  }
+  .nav-cta__short {
+    display: inline;
+  }
+  .nav-cta {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 5;
+    gap: 10px;
+    min-height: 52px;
+    padding: 12px 20px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--ink);
+    font-size: 0.95rem;
+    font-weight: 700;
+    box-shadow: 0 6px 20px #44303940;
+    transition:
+      opacity 180ms ease,
+      visibility 180ms;
+  }
+  .nav-cta--waiting {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .nav-cta:hover {
+    background: var(--accent-hover);
   }
 }
 </style>

@@ -5,14 +5,16 @@ import { localeParams } from '@/i18n/locale'
 const { t, locale } = useI18n()
 import HomeHero from '@/components/home/HomeHero.vue'
 import CoachingGuide from '@/components/home/CoachingGuide.vue'
-import TrainingValues from '@/components/home/TrainingValues.vue'
+import ResultsPreview from '@/components/home/ResultsPreview.vue'
+import TrainerFacts from '@/components/home/TrainerFacts.vue'
 import SocialFeed from '@/components/home/SocialFeed.vue'
 import { useSiteContent } from '@/composables/useSiteContent'
 const { profile } = useSiteContent()
 </script>
 <template>
   <HomeHero />
-  <TrainingValues />
+  <TrainerFacts />
+  <ResultsPreview />
   <section class="intro">
     <div>
       <h2>

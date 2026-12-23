@@ -1,5 +1,6 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
+import ContactStrip from '@/components/common/ContactStrip.vue'
 import TransformationCard from '@/components/transformations/TransformationCard.vue'
 import ClientComment from '@/components/transformations/ClientComment.vue'
 import comments from '@/content/testimonials.json'
@@ -39,6 +40,7 @@ defineProps({ standalone: Boolean })
       </div>
     </section>
   </section>
+  <ContactStrip :title="t('contact.resultsTitle')" :text="t('contact.resultsText')" />
 </template>
 
 <style scoped>

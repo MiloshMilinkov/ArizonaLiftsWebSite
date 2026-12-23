@@ -38,7 +38,11 @@ defineProps({ program: { type: Object, required: true }, topLevel: Boolean })
         <span>{{ feature }}</span>
       </li>
     </ul>
-    <MentorshipContact :program-name="program.name" :featured="program.featured" />
+    <MentorshipContact
+      :program-name="program.name"
+      :described-by="'program-' + program.id"
+      :featured="program.featured"
+    />
   </article>
 </template>
 

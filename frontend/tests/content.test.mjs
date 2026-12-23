@@ -1,6 +1,51 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { getSiteContent } from '../src/content/index.js'
+import { contactLinks, emailLink } from '../src/config/site.js'
+
+const readJson = (path) => JSON.parse(readFileSync(new URL('../src/' + path, import.meta.url)))
+
+test('every client quote is a verbatim part of the full message', () => {
+  const comments = readJson('content/testimonials.json')
+  assert.ok(comments.some((comment) => comment.id === 'progress-milestone'))
+  for (const comment of comments)
+    for (const locale of ['en', 'sr']) {
+      const { title, quote, text } = comment[locale]
+      assert.ok(title && quote, comment.id)
+      assert.ok(text.includes(quote), comment.id + ' ' + locale)
+    }
+})
+
+test('trainer facts match the about copy', () => {
+  const about = {
+    sr: ['više od tri godine', 'više od 100'],
+    en: ['over three years', 'more than 100'],
+  }
+  for (const [locale, phrases] of Object.entries(about)) {
+    const text = readJson('content/coaching.' + locale + '.json').about.join(' ')
+    for (const phrase of phrases) assert.ok(text.includes(phrase), locale + ' ' + phrase)
+    const { facts } = readJson('locales/' + locale + '.json')
+    assert.equal(facts.people.value, '100+')
+    assert.match(facts.years.value, /^3\+/)
+  }
+})
+
+test('the FAQ names the contact buttons as they appear on the packages', () => {
+  for (const locale of ['en', 'sr']) {
+    const { contact } = readJson('locales/' + locale + '.json')
+    const answers = readJson('content/coaching.' + locale + '.json').faq.map(({ a }) => a)
+    assert.ok(
+      answers.some((a) => a.includes(contact.instagramMessage) && a.includes(contact.email)),
+      locale,
+    )
+  }
+})
+
+test('contact links open a message, and the email carries an escaped subject', () => {
+  assert.match(contactLinks.instagramMessage, /^https:\/\/ig\.me\/m\//)
+  assert.equal(emailLink('A & B?'), 'mailto:' + contactLinks.email + '?subject=A%20%26%20B%3F')
+})
 
 test('both languages preserve online and personal mentorship content', () => {
   for (const locale of ['en', 'sr']) {

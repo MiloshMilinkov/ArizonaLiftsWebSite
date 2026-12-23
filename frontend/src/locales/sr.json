@@ -8,6 +8,7 @@
     "home": "Početna",
     "programs": "Programi i mentorstvo",
     "talk": "Hajde da razgovaramo",
+    "talkShort": "Piši mi",
     "label": "Glavna navigacija",
     "menu": "Meni",
     "close": "Zatvori",
@@ -26,7 +27,7 @@
     "line1": "Tvoj tempo.",
     "line2": "Moja podrška.",
     "line3": "Tvoja promena.",
-    "description": "Personalni treninzi u Beogradu (Novi Beograd i Zemun) i online trening sa Kristinom Arizanović, licenciranim fitnes trenerom. Uz personalizovan plan treninga i nedeljno praćenje, radi na snazi, mršavljenju i većem samopouzdanju.",
+    "description": "Personalni treninzi u Beogradu (Novi Beograd i Zemun) i online trening sa Kristinom Arizanović. Plan po tvojoj meri za snagu, mršavljenje i samopouzdanje.",
     "program": "Pronađi svoj program",
     "about": "Upoznaj me",
     "purpose": "SNAGA SA CILJEM",
@@ -51,10 +52,6 @@
     "play": "Pokreni"
   },
   "home": {
-    "values": "Vrednosti treninga",
-    "stronger": "VIŠE SNAGE SVAKOG DANA",
-    "progress": "NAPREDAK PRE SAVRŠENSTVA",
-    "pace": "TVOJ TEMPO. TVOJA SNAGA.",
     "mindset": "NAČIN RAZMIŠLJANJA",
     "more": "Više od treninga.",
     "commitment": "Posvećenost",
@@ -62,6 +59,27 @@
     "explore": "Istraži načine treniranja",
     "loading": "Učitavanje uvoda…",
     "error": "Uvod trenutno nije dostupan."
+  },
+  "facts": {
+    "label": "Iskustvo i licenca",
+    "people": {
+      "value": "100+",
+      "text": "ljudi kojima sam pomogla da izgrade snagu i samopouzdanje"
+    },
+    "years": {
+      "value": "3+",
+      "text": "godine rada kao fitnes trener"
+    },
+    "licence": {
+      "value": "Licenca",
+      "text": "sertifikat Saveza za fitnes i rekreaciju Srbije"
+    }
+  },
+  "results": {
+    "title": "Rezultati mojih klijentkinja",
+    "quoteSource": "Poruka klijentkinje",
+    "all": "Pogledaj sve rezultate",
+    "note": "Rezultati se razlikuju od osobe do osobe."
   },
   "social": {
     "eyebrow": "PRATI ME",
@@ -95,7 +113,6 @@
     "error": "Programi nisu učitani. Pokušaj ponovo ili se javi putem Instagrama.",
     "empty": "Novi programi su u pripremi. Za više informacija javi se putem Instagrama.",
     "for": "Kome je namenjeno?",
-    "ask": "Raspitaj se o mentorstvu",
     "personalTitle": "Personalni treninzi uživo",
     "personalDescription": "Treniraj sa mnom uz plan prilagođen tvom iskustvu i ciljevima. Tokom personalnih treninga uživo usmeravam tvoju tehniku izvođenja vežbi i pomažem ti da stekneš sigurnost u treningu snage. Treniramo u Beogradu, na Novom Beogradu i u Zemunu, u teretani Gym Plus ili po dogovoru u drugoj teretani, na primer Mega Gym ili Iron Republic. Javi mi se da dogovorimo termin.",
     "recommended": "Preporučeni izbor"
@@ -104,10 +121,12 @@
     "fit": "PRONAĐIMO TVOJ PRAVAC",
     "start": "Ne znaš odakle da počneš?",
     "goals": "Podeli svoje ciljeve i zajedno pronađimo sledeći korak.",
-    "talk": "Razgovarajmo na Instagramu",
     "instagramMessage": "Pošalji poruku na Instagramu",
-    "emailArizona": "Pošalji imejl Arizoni",
-    "emailSubject": "Upit za mentorstvo — {program}"
+    "email": "Pošalji imejl",
+    "emailSubject": "Upit za mentorstvo — {program}",
+    "generalSubject": "Upit za trening",
+    "resultsTitle": "Hoćeš i ti da počneš?",
+    "resultsText": "Napiši mi svoj cilj i gde sada treniraš. Zajedno biramo sledeći korak."
   },
   "meta": {
     "home": "Personalni trener Beograd i online trening | Arizona Lifts",
@@ -130,8 +149,7 @@
     "commentsTitle": "Šta kažu klijenti",
     "commentsDescription": "Nekoliko iskustava koja su klijenti podelili tokom saradnje.",
     "commentImageAlt": "Originalna poruka klijentkinje: {title}",
-    "readTranslation": "Pročitaj prevod na engleski",
-    "readTranscript": "Pročitaj poruku"
+    "showOriginal": "Prikaži celu poruku"
   },
   "nutrition": {
     "title": "O smernicama za ishranu",

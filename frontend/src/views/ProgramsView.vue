@@ -1,13 +1,12 @@
 <script setup>
-import { MessageCircle } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
 import { computed } from 'vue'
 const { t } = useI18n()
 // On its own page the section heading is the page's h1.
 defineProps({ standalone: Boolean })
+import ContactStrip from '@/components/common/ContactStrip.vue'
 import CoachingFaq from '@/components/programs/CoachingFaq.vue'
 import ProgramCard from '@/components/programs/ProgramCard.vue'
-import { socialLinks } from '@/config/site'
 import { useSiteContent } from '@/composables/useSiteContent'
 const { programs } = useSiteContent()
 const onlinePrograms = computed(() => programs.value.filter((program) => program.type === 'online'))
@@ -55,20 +54,11 @@ const personalPrograms = computed(() =>
     </div>
   </section>
   <CoachingFaq />
-  <section class="contact-strip">
-    <div>
-      <span class="eyebrow">{{ t('contact.fit') }}</span>
-      <h2>{{ t('contact.start') }}</h2>
-      <p>{{ t('contact.goals') }}</p>
-    </div>
-    <a
-      class="button primary"
-      :href="socialLinks.instagram"
-      target="_blank"
-      rel="noopener noreferrer"
-      >{{ t('contact.talk') }} <MessageCircle class="ui-icon" aria-hidden="true" focusable="false"
-    /></a>
-  </section>
+  <ContactStrip
+    :eyebrow="t('contact.fit')"
+    :title="t('contact.start')"
+    :text="t('contact.goals')"
+  />
 </template>
 
 <style scoped>

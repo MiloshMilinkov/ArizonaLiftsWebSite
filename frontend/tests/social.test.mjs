@@ -41,11 +41,14 @@ test('structured data and link previews point at the real profiles and share ima
     (node) => node['@type'] === 'Person',
   )
   assert.deepEqual(person.sameAs, Object.values(socialLinks))
-  const image = headHtml(
-    siteOrigin,
-    pageMetadata(siteOrigin, 'sr', 'home', { home: 'T', description: 'D' }),
-    {},
-  ).match(/property="og:image" content="([^"]+)"/)[1]
-  assert.ok(image.startsWith(siteOrigin + '/'))
-  assert.ok(existsSync(publicFile(image.slice(siteOrigin.length))))
+  assert.ok(existsSync(publicFile(person.image.slice(siteOrigin.length))))
+  for (const locale of ['sr', 'en']) {
+    const image = headHtml(
+      siteOrigin,
+      pageMetadata(siteOrigin, locale, 'home', { home: 'T', description: 'D' }),
+      {},
+    ).match(/property="og:image" content="([^"]+)"/)[1]
+    assert.equal(image, siteOrigin + '/og-image-' + locale + '.jpg')
+    assert.ok(existsSync(publicFile(image.slice(siteOrigin.length))))
+  }
 })

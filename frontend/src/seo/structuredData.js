@@ -119,6 +119,8 @@ export function structuredData(origin, locale, page) {
         '@id': id('website'),
         url: origin + '/',
         name: 'Arizona Lifts',
+        // The one-word spelling from Instagram and TikTok, as a backup site name for Google.
+        alternateName: 'ArizonaLifts',
         inLanguage: ['sr-Latn', 'en'],
         publisher: { '@id': id('organization') },
       },

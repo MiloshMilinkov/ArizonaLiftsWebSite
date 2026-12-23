@@ -25,8 +25,13 @@ onBeforeUnmount(() => {
   <section class="hero">
     <div class="hero-copy">
       <div class="eyebrow"><span class="dot"></span> {{ t('hero.eyebrow') }}</div>
+      <!-- data-nosnippet: Google would otherwise open its preview text with the slogan. -->
       <h1 class="hero-heading">
-        {{ t('hero.line1') }}<br />{{ t('hero.line2') }}<br /><em>{{ t('hero.line3') }}</em>
+        <span data-nosnippet
+          >{{ t('hero.line1') }}<br />{{ t('hero.line2') }}<br /><em>{{
+            t('hero.line3')
+          }}</em></span
+        >
       </h1>
       <p class="hero-description">
         {{ t('hero.description') }}
@@ -51,6 +56,9 @@ onBeforeUnmount(() => {
 .hero-copy {
   container-type: inline-size;
 }
+.eyebrow {
+  text-transform: uppercase;
+}
 .hero-heading {
   font-family: var(--font-heading);
   font-weight: 400;
@@ -72,7 +80,8 @@ onBeforeUnmount(() => {
     display: contents;
   }
   .hero-copy > .eyebrow {
-    display: none;
+    order: 0;
+    margin-bottom: -8px;
   }
   .hero-heading {
     order: 1;

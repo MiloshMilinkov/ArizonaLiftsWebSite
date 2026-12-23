@@ -32,6 +32,15 @@ pnpm is not on PATH on this machine; npm works the same.
 - Program IDs and types must match across languages; prices are intentionally omitted.
 - No runtime secrets or server services.
 
+## Contact and client proof
+
+- Every "message me" button uses `contactLinks.instagramMessage` (opens a DM), never the profile link; email links use `emailLink(subject)`. Both live in `src/config/site.js`.
+- `.nav-cta` in `SiteHeader.vue` sits outside the `<nav>` so it stays visible when the menu collapses. Under 700px it floats bottom right and hides while the hero button is on screen (`composables/useHeroCta.js`), so the two never overlap.
+- `ContactStrip.vue` closes both the programs and the transformations sections.
+- `TrainerFacts.vue` repeats facts from the "about" copy in `content/coaching.*.json`; change both together (a test checks).
+- `ResultsPreview.vue` (home, under the facts) shows the first two photos in `transformations.json`, so keep that file ordered strongest first, plus the `progress-milestone` quote.
+- Each review has a `quote` that must be a verbatim part of its `text` (a test checks). Never edit clients' words, and don't caption a photo with a duration or result unless the client's own message says it.
+
 ## Social feed section
 
 `SocialFeed.vue` + `SocialPostCard.vue` show posts from `config/socialPosts.js` (id, date, short caption without hashtags). They are hand-picked, never fetched: Instagram has no tokenless API for an account's latest posts. Each card is a self-hosted cover + caption text; the Instagram/TikTok iframe loads only on click (no third-party requests, cookies or layout shift on page load). `tests/social.test.mjs` checks the data, posters and locale keys.
@@ -50,7 +59,7 @@ Updating a post: change its entry, add `public/images/social/ig-<id>.webp` or `t
 
 ## SEO
 
-- Every page is prerendered: `build/prerender.js` replaces `index.html`'s `<!-- seo-head -->` block with that page's title, description, canonical, hreflang, Open Graph (share image `public/og-image.jpg`) and JSON-LD (`headHtml` in `src/seo/metadata.js`, `src/seo/structuredData.js`: WebSite, WebPage, Person with credential and `sameAs`, two Services in Serbia), and puts the rendered app in `#app`. Output: `index.html`, `programs.html`, `transformations.html`, `en.html`, `en/programs.html`, `en/transformations.html`. Cloudflare Pages serves `/en` from `en.html`. Unknown paths fall back to `index.html` (the Pages SPA fallback).
+- Every page is prerendered: `build/prerender.js` replaces `index.html`'s `<!-- seo-head -->` block with that page's title, description, canonical, hreflang, Open Graph (share images `public/og-image-sr.jpg` and `og-image-en.jpg`, text included; `og-image.jpg` is only the Person photo in the JSON-LD) and JSON-LD (`headHtml` in `src/seo/metadata.js`, `src/seo/structuredData.js`: WebSite, WebPage, Person with credential and `sameAs`, two Services in Serbia), and puts the rendered app in `#app`. Output: `index.html`, `programs.html`, `transformations.html`, `en.html`, `en/programs.html`, `en/transformations.html`. Cloudflare Pages serves `/en` from `en.html`. Unknown paths fall back to `index.html` (the Pages SPA fallback).
 - `main.js` hydrates when `#app` has content (`createSSRApp`) and does a plain mount on the dev server. Code that reads `window` or `document` belongs in `onMounted`. Text that can differ between build and visit (the year, formatted dates) gets `data-allow-mismatch="text"`. `<Teleport to="body">` output goes at the start of `<body>`, because Vue hydrates it from there.
 - To debug a hydration mismatch, temporarily add `define: { __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'true' }` to `vite.config.js`, then build and read the console.
 - At runtime `applyMetadata` updates title, description, canonical and hreflang after client-side navigation. Per-page copy lives in `locales/*.json` `meta` (`home`/`description`, `programs`/`programsDescription`, `transformations`/`transformationsDescription`); tests cap titles at 60 characters and descriptions at 160.

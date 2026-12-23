@@ -622,6 +622,8 @@ footer {
   .footer-bottom {
     flex-direction: column;
     line-height: 1.7;
+    /* Room for the floating contact button (.nav-cta in SiteHeader.vue). */
+    padding-bottom: 72px;
   }
   .program-heading {
     padding-top: 40px;

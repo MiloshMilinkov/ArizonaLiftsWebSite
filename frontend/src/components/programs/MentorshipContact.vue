@@ -1,92 +1,73 @@
 <script setup>
 import { MessageCircle, Mail } from '@lucide/vue'
-import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { contactLinks } from '@/config/site'
+import { contactLinks, emailLink } from '@/config/site'
 
-const props = defineProps({
+// describedBy is the id of the package heading, so screen readers can tell the links apart.
+defineProps({
   programName: { type: String, required: true },
+  describedBy: { type: String, required: true },
   featured: { type: Boolean, default: false },
 })
 const { t } = useI18n()
-const emailLink = computed(() => {
-  const subject = t('contact.emailSubject', { program: props.programName })
-  return 'mailto:' + contactLinks.email + '?subject=' + encodeURIComponent(subject)
-})
 </script>
 
 <template>
-  <details class="mentorship-contact">
-    <summary class="button contact-toggle" :class="{ 'contact-toggle--featured': featured }">
-      {{ t('programs.ask') }} <span class="contact-toggle__indicator" aria-hidden="true">+</span>
-    </summary>
-    <div class="contact-options">
-      <a :href="contactLinks.instagramMessage" target="_blank" rel="noopener noreferrer">
-        {{ t('contact.instagramMessage') }}
-        <MessageCircle class="ui-icon" aria-hidden="true" focusable="false" />
-      </a>
-      <a :href="emailLink">
-        {{ t('contact.emailArizona') }}
-        <Mail class="ui-icon" aria-hidden="true" focusable="false" />
-      </a>
-    </div>
-  </details>
+  <div class="mentorship-contact">
+    <a
+      class="button contact-message"
+      :class="{ 'contact-message--featured': featured }"
+      :href="contactLinks.instagramMessage"
+      :aria-describedby="describedBy"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {{ t('contact.instagramMessage') }}
+      <MessageCircle class="ui-icon" aria-hidden="true" focusable="false" />
+    </a>
+    <a
+      class="contact-email"
+      :href="emailLink(t('contact.emailSubject', { program: programName }))"
+      :aria-describedby="describedBy"
+    >
+      {{ t('contact.email') }}
+      <Mail class="ui-icon" aria-hidden="true" focusable="false" />
+    </a>
+  </div>
 </template>
 
 <style scoped>
 .mentorship-contact {
-  width: 100%;
+  display: grid;
+  gap: 8px;
 }
-.contact-toggle {
-  width: 100%;
-  cursor: pointer;
-  list-style: none;
+.contact-message {
+  gap: 16px;
   border-color: var(--control-border);
 }
-.contact-toggle::-webkit-details-marker {
-  display: none;
-}
-.contact-toggle:hover {
+.contact-message:hover {
   background: var(--rose);
 }
-.contact-toggle:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 5px;
-}
-.contact-toggle--featured {
+.contact-message--featured {
   background: var(--ink);
   color: var(--on-dark);
   border-color: var(--ink);
 }
-.contact-toggle--featured:hover {
+.contact-message--featured:hover {
   background: var(--accent-text);
 }
-.contact-toggle__indicator {
-  font-size: 1.25rem;
-}
-details[open] .contact-toggle__indicator {
-  transform: rotate(45deg);
-}
-.contact-options {
-  display: grid;
-  gap: 10px;
-  margin-top: 12px;
-}
-.contact-options a {
+.contact-email {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 48px;
-  padding: 14px 16px;
-  border: 1px solid var(--control-border);
-  border-radius: 10px;
-  background: var(--surface);
-  color: var(--ink);
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
   font-size: 0.9rem;
-  line-height: 1.5;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 5px;
 }
-.contact-options a:hover {
-  background: var(--sand);
+.contact-email:hover {
+  color: var(--accent-text);
 }
 </style>

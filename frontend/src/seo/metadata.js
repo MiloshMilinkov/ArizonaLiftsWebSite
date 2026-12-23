@@ -1,12 +1,12 @@
 import { localePath, pages } from '../i18n/locale.js'
 
 export const shareImage = {
-  path: '/og-image.jpg',
+  path: { en: '/og-image-en.jpg', sr: '/og-image-sr.jpg' },
   width: 1200,
   height: 630,
   alt: {
-    en: 'Kristina Arizanović coaching a client through a suspension-strap exercise',
-    sr: 'Kristina Arizanović vodi klijenta kroz vežbu na trakama za suspenzioni trening',
+    en: 'Kristina Arizanović, personal trainer in Belgrade, standing in the gym',
+    sr: 'Kristina Arizanović, personalni trener u Beogradu, u teretani',
   },
 }
 const ogLocales = { en: 'en_US', sr: 'sr_RS' }
@@ -46,7 +46,7 @@ export function pageMetadata(origin, locale, page, meta) {
 function pageTags(origin, metadata) {
   if (metadata.noindex) return [['meta', { name: 'robots', content: 'noindex' }]]
   const { language, title, description, canonical, alternates } = metadata
-  const image = origin + shareImage.path
+  const image = origin + shareImage.path[language]
   const imageAlt = shareImage.alt[language]
   const og = {
     type: 'website',

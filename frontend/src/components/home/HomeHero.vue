@@ -1,9 +1,24 @@
 <script setup>
 import { Dumbbell, UserRound } from '@lucide/vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { heroCtaVisible } from '@/composables/useHeroCta'
 import { localeParams } from '@/i18n/locale'
 const { t, locale } = useI18n()
 import HeroSlideshow from './HeroSlideshow.vue'
+
+const cta = ref(null)
+let observer
+onMounted(() => {
+  observer = new IntersectionObserver((entries) => {
+    heroCtaVisible.value = entries.at(-1).isIntersecting
+  })
+  observer.observe(cta.value.$el)
+})
+onBeforeUnmount(() => {
+  observer?.disconnect()
+  heroCtaVisible.value = true
+})
 </script>
 
 <template>
@@ -17,6 +32,7 @@ import HeroSlideshow from './HeroSlideshow.vue'
         {{ t('hero.description') }}
       </p>
       <RouterLink
+        ref="cta"
         class="button primary hero-program-cta"
         :to="{ name: 'home', params: localeParams(locale), hash: '#programs' }"
         >{{ t('hero.program') }}
@@ -46,10 +62,35 @@ import HeroSlideshow from './HeroSlideshow.vue'
 }
 
 @media (max-width: 700px) {
+  /* One column in the order heading, photo, button, text, so Kristina is on the first screen. */
+  .hero {
+    gap: 20px;
+    padding-top: 20px;
+  }
+  .hero-copy {
+    display: contents;
+  }
+  .hero-copy > .eyebrow {
+    display: none;
+  }
   .hero-heading {
-    font-size: clamp(2.5rem, 15.5cqw, 4rem);
+    order: 1;
+    margin-top: 0;
+    font-size: clamp(2.5rem, 13.6vw, 4rem);
+  }
+  .hero-slideshow {
+    order: 2;
+  }
+  .hero-description {
+    order: 4;
+    margin: 6px 0 0;
+  }
+  .text-link {
+    order: 5;
+    margin-top: 0;
   }
   .hero-program-cta {
+    order: 3;
     display: flex;
     width: 100%;
     min-height: 60px;
@@ -59,7 +100,6 @@ import HeroSlideshow from './HeroSlideshow.vue'
     background: var(--ink);
     color: var(--on-dark);
     box-shadow: 0 6px 0 var(--accent);
-    margin-bottom: 28px;
   }
   .hero-program-cta:hover {
     background: var(--accent-text);

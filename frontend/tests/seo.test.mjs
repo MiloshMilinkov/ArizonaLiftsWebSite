@@ -74,7 +74,7 @@ test('prerendered head tags carry the page language, escape text and embed safe 
   assert.ok(
     head.includes('name="twitter:title" content="A &quot;quoted&quot; &lt;title&gt; &amp; more"'),
   )
-  assert.ok(head.includes('name="twitter:image" content="' + siteOrigin + '/og-image.jpg"'))
+  assert.ok(head.includes('name="twitter:image" content="' + siteOrigin + '/og-image-sr.jpg"'))
   assert.ok(!head.includes('</script><script>'))
   assert.equal((head.match(/<\/script>/g) || []).length, 1)
 })

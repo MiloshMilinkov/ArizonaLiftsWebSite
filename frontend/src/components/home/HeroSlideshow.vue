@@ -99,4 +99,15 @@ onBeforeUnmount(() => {
 .hero-slideshow img.slide-active {
   opacity: 1;
 }
+@media (max-width: 700px) {
+  .hero-slideshow {
+    height: clamp(260px, 42svh, 430px);
+  }
+  .image-label {
+    left: 20px;
+    right: 20px;
+    bottom: 18px;
+    font-size: 2.1rem;
+  }
+}
 </style>

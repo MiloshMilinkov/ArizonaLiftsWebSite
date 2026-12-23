@@ -35,7 +35,8 @@ onMounted(() => {
     },
     { threshold: 0 },
   )
-  document.querySelectorAll('.journey-section').forEach((section) => observer.observe(section))
+  // The first section is already on screen when this runs, so fading it in would dim it first.
+  sections.slice(1).forEach((section) => observer.observe(section))
 })
 onBeforeUnmount(() => {
   observer?.disconnect()

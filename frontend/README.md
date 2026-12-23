@@ -39,7 +39,7 @@ Serbian is the default and lives at the bare URLs (/, /programs, /transformation
 
 Add numbered photos under assets/images/hero. Photos rotate every five seconds, pause on hover or when the tab is hidden, and respect reduced-motion preferences. Failed images are skipped. Images fill a stable frame with cropping. Changing photos requires a production rebuild.
 
-MentorshipContact provides Instagram DM and email choices. The email subject uses the selected package and language. Messages are sent by the visitor's external app, never by this website.
+MentorshipContact shows an Instagram DM button with an email link below it. The email subject uses the selected package and language. Messages are sent by the visitor's external app, never by this website.
 
 ## Commands and hosting
 

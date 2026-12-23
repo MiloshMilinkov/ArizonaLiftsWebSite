@@ -12,7 +12,7 @@ pnpm is not on PATH on this machine; npm works the same.
 - Check the built site with the `dist-preview` launch config (Vite preview serves `programs.html` at `/programs`, like Cloudflare Pages).
 - Test: `npm test` (node:test over `tests/*.test.mjs`: locale key parity, content, SEO)
 - Format: `npm run format` / `npm run format:check` (Prettier)
-- No typecheck or lint step. Deploy `frontend/dist` with SPA fallback (`public/_redirects`).
+- No typecheck or lint step. Cloudflare Pages builds and deploys `main`; each PR gets a preview deployment. `public/_redirects` holds only the old `/sr` redirects, `public/_headers` the long cache for `/assets` and `/fonts` (rename a font file when it changes).
 
 ## Layout
 
@@ -28,6 +28,7 @@ pnpm is not on PATH on this machine; npm works the same.
 
 ## Rules
 
+- Copy speaks as Kristina, in the first person, except metadata, alt text and the two intro texts that name her for search (a test checks packages, FAQ and disclaimer).
 - Every UI string goes in both `locales/en.json` and `locales/sr.json` with identical keys (a test enforces this).
 - Program IDs and types must match across languages; prices are intentionally omitted.
 - No runtime secrets or server services.
@@ -59,7 +60,7 @@ Updating a post: change its entry, add `public/images/social/ig-<id>.webp` or `t
 
 ## SEO
 
-- Every page is prerendered: `build/prerender.js` replaces `index.html`'s `<!-- seo-head -->` block with that page's title, description, canonical, hreflang, Open Graph (share images `public/og-image-sr.jpg` and `og-image-en.jpg`, text included; `og-image.jpg` is only the Person photo in the JSON-LD) and JSON-LD (`headHtml` in `src/seo/metadata.js`, `src/seo/structuredData.js`: WebSite, WebPage, Person with credential and `sameAs`, two Services in Serbia), and puts the rendered app in `#app`. Output: `index.html`, `programs.html`, `transformations.html`, `en.html`, `en/programs.html`, `en/transformations.html`. Cloudflare Pages serves `/en` from `en.html`. Unknown paths fall back to `index.html` (the Pages SPA fallback).
+- Every page is prerendered: `build/prerender.js` replaces `index.html`'s `<!-- seo-head -->` block with that page's title, description, canonical, hreflang, Open Graph (share images `public/og-image-sr.jpg` and `og-image-en.jpg`, text included; `og-image.jpg` is only the Person photo in the JSON-LD) and JSON-LD (`headHtml` in `src/seo/metadata.js`, `src/seo/structuredData.js`: WebSite, WebPage, Person with credential and `sameAs`, two Services in Serbia), and puts the rendered app in `#app`. Output: `index.html`, `programs.html`, `transformations.html`, `en.html`, `en/programs.html`, `en/transformations.html`. Cloudflare Pages serves `/en` from `en.html`. Unknown paths get the prerendered `404.html` or `en/404.html` with status 404. Serbian pages also preload the latin-ext fonts (š, đ, č, ć, ž).
 - `main.js` hydrates when `#app` has content (`createSSRApp`) and does a plain mount on the dev server. Code that reads `window` or `document` belongs in `onMounted`. Text that can differ between build and visit (the year, formatted dates) gets `data-allow-mismatch="text"`. `<Teleport to="body">` output goes at the start of `<body>`, because Vue hydrates it from there.
 - To debug a hydration mismatch, temporarily add `define: { __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'true' }` to `vite.config.js`, then build and read the console.
 - At runtime `applyMetadata` updates title, description, canonical and hreflang after client-side navigation. Per-page copy lives in `locales/*.json` `meta` (`home`/`description`, `programs`/`programsDescription`, `transformations`/`transformationsDescription`); tests cap titles at 60 characters and descriptions at 160.

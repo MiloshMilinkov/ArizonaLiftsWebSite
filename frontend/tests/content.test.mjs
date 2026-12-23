@@ -42,6 +42,15 @@ test('the FAQ names the contact buttons as they appear on the packages', () => {
   }
 })
 
+test('packages, FAQ and disclaimer speak in the first person', () => {
+  for (const locale of ['en', 'sr']) {
+    const { nutrition } = readJson('locales/' + locale + '.json')
+    const { faq } = readJson('content/coaching.' + locale + '.json')
+    for (const copy of [getSiteContent(locale).programs, faq, nutrition])
+      assert.doesNotMatch(JSON.stringify(copy), /Kristin/, locale)
+  }
+})
+
 test('contact links open a message, and the email carries an escaped subject', () => {
   assert.match(contactLinks.instagramMessage, /^https:\/\/ig\.me\/m\//)
   assert.equal(emailLink('A & B?'), 'mailto:' + contactLinks.email + '?subject=A%20%26%20B%3F')

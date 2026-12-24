@@ -49,9 +49,10 @@ test('each page has its own path, canonical, title and description in both langu
 
 test('Serbian titles use the words people search for', () => {
   const meta = metaFor('sr')
-  assert.match(meta.home, /personalni trener/i)
-  assert.match(meta.home, /online trening/i)
+  assert.match(meta.home, /personalni trener za žene/i)
   assert.match(meta.home, /Beograd/)
+  assert.match(meta.home, /online/i)
+  assert.match(meta.programs, /online trening za žene/i)
   assert.match(meta.description, /Novi Beograd/)
   assert.match(meta.description, /Zemun/)
   assert.match(metaFor('en').home, /Belgrade/)

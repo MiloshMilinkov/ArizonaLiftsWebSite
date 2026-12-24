@@ -23,7 +23,7 @@
     "pages": "Pages"
   },
   "hero": {
-    "eyebrow": "Personal trainer in Belgrade and online",
+    "eyebrow": "Personal trainer for women, Belgrade & online",
     "line1": "Your pace.",
     "line2": "My support.",
     "line3": "Your progress.",
@@ -107,8 +107,8 @@
   },
   "programs": {
     "chapter": "SUPPORT FOR YOUR JOURNEY",
-    "goals": "Online",
-    "forward": "mentorship",
+    "goals": "Online mentorship",
+    "forward": "for women",
     "support": "Online fitness coaching built around your goals.",
     "fit": "Compare Basic, Advanced and Premium for personalized training, weekly check-ins and the level of support that suits you.",
     "note": "Advanced includes every Basic benefit. Premium adds one in-person training session to everything in Advanced.",
@@ -117,7 +117,7 @@
     "empty": "New programs are on the way. Get in touch on Instagram to learn more.",
     "for": "Who is this for?",
     "personalTitle": "In-person personal training",
-    "personalDescription": "Train alongside me with a plan tailored to your experience and goals. During in-person sessions, I guide your exercise technique and help you build confidence with strength training. We train in Belgrade, in New Belgrade and Zemun: at Gym Plus, or by arrangement at another gym such as Mega Gym or Iron Republic. Contact me to book a time.",
+    "personalDescription": "Train alongside me with a plan tailored to your experience and goals. In my in-person sessions for women, I guide your exercise technique and help you build confidence with strength training. We train in Belgrade, in New Belgrade and Zemun: at Gym Plus, or by arrangement at another gym such as Mega Gym or Iron Republic. Contact me to book a time.",
     "recommended": "Recommended",
     "more": "{count} more benefits"
   },
@@ -134,25 +134,24 @@
     "resultsText": "Tell me your goal and where you train now. We’ll choose the next step together."
   },
   "meta": {
-    "home": "Personal Trainer Belgrade & Online Coaching | Arizona Lifts",
-    "description": "Kristina Arizanović, licensed personal trainer in Belgrade (New Belgrade, Zemun) and online coach. 100+ people helped in 3+ years. Training and meal plans.",
-    "programs": "Online Coaching Plans & Training in Belgrade | Arizona Lifts",
-    "programsDescription": "Basic, Advanced and Premium online coaching packages and in-person training in Belgrade (New Belgrade, Zemun): training and nutrition plans, weekly check-ins.",
+    "home": "Women’s Personal Trainer, Belgrade & Online | Arizona Lifts",
+    "description": "Kristina Arizanović, licensed personal trainer for women in Belgrade (New Belgrade, Zemun) and online. 100+ people helped in 3+ years. Training and meal plans.",
+    "programs": "Coaching for Women: Online & in Belgrade | Arizona Lifts",
+    "programsDescription": "Online coaching for women (Basic, Advanced, Premium) and in-person training in Belgrade (New Belgrade, Zemun): training and nutrition plans, weekly check-ins.",
     "transformations": "Client Transformations & Reviews | Arizona Lifts",
-    "transformationsDescription": "Results and experiences from clients training with Kristina Arizanović through online coaching and in-person personal training."
+    "transformationsDescription": "Results and experiences from women training with Kristina Arizanović through online coaching and in-person personal training in Belgrade."
   },
   "transformations": {
-    "eyebrow": "PROGRESS, IN YOUR OWN WORDS",
-    "title": "Client transformations",
-    "description": "Every journey is personal. A space for client progress, experiences, and the confidence built along the way.",
+    "eyebrow": "PROGRESS, IN THEIR OWN WORDS",
+    "title": "My clients’ transformations",
+    "description": "Photos and messages from women who train with me, online and in person.",
+    "note": "A message refers to a photo only when they share a card.",
     "photoAlt": "Client transformation photo",
     "photoPlaceholder": "Client photos coming soon",
     "storyLabel": "THE CLIENT EXPERIENCE",
     "storyPlaceholder": "Your story belongs here",
     "commentPlaceholder": "Client comments and experiences will appear here soon.",
-    "commentsEyebrow": "IN THEIR OWN WORDS",
-    "commentsTitle": "What clients say",
-    "commentsDescription": "A few experiences shared by clients along the way, translated from Serbian.",
+    "sameClient": "Photo and message from the same client, translated from Serbian",
     "commentImageAlt": "Original client message: {title}",
     "showOriginal": "Show the full message"
   },

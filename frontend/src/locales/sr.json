@@ -23,7 +23,7 @@
     "pages": "Stranice"
   },
   "hero": {
-    "eyebrow": "Personalni trener u Beogradu i online",
+    "eyebrow": "Personalni trener za žene u Beogradu i online",
     "line1": "Tvoj tempo.",
     "line2": "Moja podrška.",
     "line3": "Tvoja promena.",
@@ -107,8 +107,8 @@
   },
   "programs": {
     "chapter": "PODRŠKA NA TVOM PUTU",
-    "goals": "Online",
-    "forward": "trening",
+    "goals": "Online trening",
+    "forward": "za žene",
     "support": "Online fitnes trener i plan prilagođen tvojim ciljevima.",
     "fit": "Uporedi Basic, Advanced i Premium pakete za personalizovan trening, nedeljno praćenje i nivo podrške koji ti odgovara.",
     "note": "Advanced obuhvata sve pogodnosti Basic paketa. Premium dodaje jedan trening uživo uz sve iz Advanced paketa.",
@@ -117,7 +117,7 @@
     "empty": "Novi programi su u pripremi. Za više informacija javi se putem Instagrama.",
     "for": "Kome je namenjeno?",
     "personalTitle": "Personalni treninzi uživo",
-    "personalDescription": "Treniraj sa mnom uz plan prilagođen tvom iskustvu i ciljevima. Tokom personalnih treninga uživo usmeravam tvoju tehniku izvođenja vežbi i pomažem ti da stekneš sigurnost u treningu snage. Treniramo u Beogradu, na Novom Beogradu i u Zemunu, u teretani Gym Plus ili po dogovoru u drugoj teretani, na primer Mega Gym ili Iron Republic. Javi mi se da dogovorimo termin.",
+    "personalDescription": "Treniraj sa mnom uz plan prilagođen tvom iskustvu i ciljevima. Na personalnim treninzima za žene usmeravam tvoju tehniku izvođenja vežbi i pomažem ti da stekneš sigurnost u treningu snage. Treniramo u Beogradu, na Novom Beogradu i u Zemunu, u teretani Gym Plus ili po dogovoru u drugoj teretani, na primer Mega Gym ili Iron Republic. Javi mi se da dogovorimo termin.",
     "recommended": "Preporučeni izbor",
     "more": "Još {count} pogodnosti"
   },
@@ -134,25 +134,24 @@
     "resultsText": "Napiši mi svoj cilj i gde sada treniraš. Zajedno biramo sledeći korak."
   },
   "meta": {
-    "home": "Personalni trener Beograd i online trening | Arizona Lifts",
-    "description": "Kristina Arizanović, licencirani personalni trener u Beogradu (Novi Beograd, Zemun) i online. Za 3+ godine pomogla je 100+ ljudi. Plan treninga i ishrane.",
-    "programs": "Paketi online treninga i treninzi u Beogradu | Arizona Lifts",
-    "programsDescription": "Basic, Advanced i Premium paketi online treninga i personalni treninzi uživo u Beogradu (Novi Beograd, Zemun): plan treninga i ishrane i nedeljni check-in.",
-    "transformations": "Transformacije i iskustva klijenata | Arizona Lifts",
-    "transformationsDescription": "Rezultati i iskustva klijenata koji treniraju sa Kristinom Arizanović kroz online trening i personalne treninge uživo."
+    "home": "Personalni trener za žene, Beograd i online | Arizona Lifts",
+    "description": "Kristina Arizanović, licencirani personalni trener za žene u Beogradu (Novi Beograd, Zemun) i online. Za 3+ godine pomogla 100+ ljudi. Plan treninga i ishrane.",
+    "programs": "Online trening za žene i treninzi u Beogradu | Arizona Lifts",
+    "programsDescription": "Online trening za žene (Basic, Advanced i Premium) i personalni treninzi uživo u Beogradu (Novi Beograd, Zemun): plan treninga i ishrane i nedeljni check-in.",
+    "transformations": "Transformacije i iskustva klijentkinja | Arizona Lifts",
+    "transformationsDescription": "Rezultati i iskustva žena koje treniraju sa Kristinom Arizanović kroz online trening i personalne treninge uživo u Beogradu."
   },
   "transformations": {
-    "eyebrow": "NAPREDAK, VAŠIM REČIMA",
-    "title": "Transformacije klijenata",
-    "description": "Svaki put je ličan. Prostor za napredak, iskustva i samopouzdanje koje klijenti grade kroz trening.",
+    "eyebrow": "NAPREDAK, NJIHOVIM REČIMA",
+    "title": "Transformacije mojih klijentkinja",
+    "description": "Fotografije i poruke žena koje treniraju sa mnom, online i uživo.",
+    "note": "Poruka se odnosi na fotografiju samo kada su na istoj kartici.",
     "photoAlt": "Fotografija transformacije klijenta",
     "photoPlaceholder": "Fotografije klijenata uskoro",
     "storyLabel": "ISKUSTVO KLIJENTA",
     "storyPlaceholder": "Ovde počinje vaša priča",
     "commentPlaceholder": "Komentari i iskustva klijenata uskoro će biti prikazani ovde.",
-    "commentsEyebrow": "NJIHOVIM REČIMA",
-    "commentsTitle": "Šta kažu klijenti",
-    "commentsDescription": "Nekoliko iskustava koja su klijenti podelili tokom saradnje.",
+    "sameClient": "Fotografija i poruka iste klijentkinje",
     "commentImageAlt": "Originalna poruka klijentkinje: {title}",
     "showOriginal": "Prikaži celu poruku"
   },

@@ -12,20 +12,21 @@
       "label": "Your foundation for progress",
       "description": "Personalized training, a meal plan, and support through weekly check-ins.",
       "features": [
-        "Assessment of your starting point, goals, and capabilities",
         "Personalized training plan in the app",
-        "Video demonstrations of every exercise",
-        "Video technique reviews during weekly check-ins",
         "Personalized seven-day meal plan",
         "Progress tracking and regular weekly check-ins",
+        "Video technique reviews during weekly check-ins",
         "Plan adjustments during weekly check-ins to match your progress and commitments",
+        "Video demonstrations of every exercise",
+        "Assessment of your starting point, goals, and capabilities",
         "Nutrition handbook and a library of over 100 recipes",
         "E-book on carbohydrates",
         "Wellness journal"
       ],
       "suitedFor": "",
       "featured": false,
-      "type": "online"
+      "type": "online",
+      "mainFeatures": 4
     },
     {
       "id": "advanced",
@@ -51,14 +52,15 @@
       "description": "All Basic and Advanced benefits, plus one in-person training session.",
       "features": [
         "Everything included in Basic and Advanced",
+        "One in-person training session",
         "Messaging support between weekly check-ins",
         "Tracking your eating habits with specific guidance",
-        "One individual 30-minute video consultation per month — a workout over video call or professional feedback on your current condition and progress",
-        "One in-person training session"
+        "One individual 30-minute video consultation per month — a workout over video call or professional feedback on your current condition and progress"
       ],
       "suitedFor": "",
       "featured": false,
-      "type": "online"
+      "type": "online",
+      "mainFeatures": 2
     },
     {
       "id": "personal-mentorship",

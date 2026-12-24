@@ -8,6 +8,14 @@ export const contactLinks = Object.freeze({
   email: 'arizonalifts@gmail.com',
 })
 
-export function emailLink(subject) {
-  return 'mailto:' + contactLinks.email + '?subject=' + encodeURIComponent(subject)
+// Mail apps expect CRLF line breaks in a prefilled body.
+export function emailLink(subject, body) {
+  return (
+    'mailto:' +
+    contactLinks.email +
+    '?subject=' +
+    encodeURIComponent(subject) +
+    '&body=' +
+    encodeURIComponent(body.replace(/\r?\n/g, '\r\n'))
+  )
 }

@@ -11,7 +11,7 @@ Website for personal trainer Kristina Arizanović (ARIZONALIFTS), built, hosted 
 
 ## What's inside
 
-- **One long, mobile-first page** for Home, Programs & mentorship and Client transformations, with the navigation highlighting the section in view.
+- **A short, mobile-first home page** with previews of the packages and client results, each with a full page of its own.
 - **English and Serbian** (Latin script) with real, crawlable URLs per language, `hreflang` tags and an accessible language switcher.
 - **Latest Instagram and TikTok posts** as self-hosted covers. The embed loads only on click, so there are no third-party requests, cookies or layout shift on page load.
 - **SEO and link previews:** every page is prerendered at build time in its own language (Serbian at the bare URLs, English under `/en`), with its own title, description, canonical URL, hreflang, Open Graph tags and JSON-LD (WebSite, Person, Services), plus a generated sitemap and robots.txt.

@@ -27,7 +27,9 @@ const { t } = useI18n()
         >{{ t('contact.instagramMessage') }}
         <MessageCircle class="ui-icon" aria-hidden="true" focusable="false"
       /></a>
-      <a class="contact-strip__email" :href="emailLink(t('contact.generalSubject'))"
+      <a
+        class="contact-strip__email"
+        :href="emailLink(t('contact.generalSubject'), t('contact.emailBody'))"
         >{{ t('contact.email') }} <Mail class="ui-icon" aria-hidden="true" focusable="false"
       /></a>
     </div>

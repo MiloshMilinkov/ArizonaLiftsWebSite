@@ -56,7 +56,6 @@
     "more": "More than a workout.",
     "commitment": "A commitment to",
     "you": "you.",
-    "explore": "Explore ways to train",
     "loading": "Loading the introduction…",
     "error": "The trainer introduction is unavailable right now."
   },
@@ -80,6 +79,10 @@
     "quoteSource": "Client message, translated from Serbian",
     "all": "See all results",
     "note": "Results vary from person to person."
+  },
+  "packages": {
+    "title": "Choose your program",
+    "all": "Compare packages"
   },
   "social": {
     "eyebrow": "FOLLOW ALONG",
@@ -115,7 +118,8 @@
     "for": "Who is this for?",
     "personalTitle": "In-person personal training",
     "personalDescription": "Train alongside me with a plan tailored to your experience and goals. During in-person sessions, I guide your exercise technique and help you build confidence with strength training. We train in Belgrade, in New Belgrade and Zemun: at Gym Plus, or by arrangement at another gym such as Mega Gym or Iron Republic. Contact me to book a time.",
-    "recommended": "Recommended"
+    "recommended": "Recommended",
+    "more": "{count} more benefits"
   },
   "contact": {
     "fit": "LET’S FIND YOUR FIT",
@@ -124,6 +128,7 @@
     "instagramMessage": "Message on Instagram",
     "email": "Send an email",
     "emailSubject": "Mentorship inquiry — {program}",
+    "emailBody": "Hi Kristina,\n\nMy goal: \nMy training experience: \nWhere I train (city, gym or at home): \n\n",
     "generalSubject": "Training inquiry",
     "resultsTitle": "Ready to start too?",
     "resultsText": "Tell me your goal and where you train now. We’ll choose the next step together."

@@ -16,8 +16,8 @@ pnpm is not on PATH on this machine; npm works the same.
 
 ## Layout
 
-- `src/views/JourneyView.vue` (`/`, `/en`) renders Home, Programs and Transformations as one long scrolling page; the nav links to `/#programs` etc. and highlights the section in view.
-- `/programs` and `/transformations` are standalone pages (`SectionPage.vue`): only that section, with its heading as the h1, so search engines can rank them. The footer and the home "explore" link point to them.
+- Three pages: `HomeView` (`/`, `/en`), `ProgramsView` (`/programs`) and `TransformationsView` (`/transformations`). The nav and footer link to them.
+- Home only previews the other two: `ResultsPreview.vue` (id `transformations`) and `ProgramsPreview.vue` (id `programs`). Keep those ids, because older links use `/#programs` and `/#transformations`. Each preview row links to its card, e.g. `/programs#advanced` (the program id).
 - `src/router/index.js` and `src/i18n/index.js` export factories, used by `main.js` (browser) and `entry-server.js` (prerender).
 - Global `nav` CSS is scoped to `.header nav`. Any other `<nav>` (like the footer's) would otherwise become the mobile drop-down.
 - `src/components/{home,layout,programs,transformations,common}` — PascalCase components, scoped styles.
@@ -35,9 +35,10 @@ pnpm is not on PATH on this machine; npm works the same.
 
 ## Contact and client proof
 
-- Every "message me" button uses `contactLinks.instagramMessage` (opens a DM), never the profile link; email links use `emailLink(subject)`. Both live in `src/config/site.js`.
-- `.nav-cta` in `SiteHeader.vue` sits outside the `<nav>` so it stays visible when the menu collapses. Under 700px it floats bottom right and hides while the hero button is on screen (`composables/useHeroCta.js`), so the two never overlap.
-- `ContactStrip.vue` closes both the programs and the transformations sections.
+- Every "message me" button uses `contactLinks.instagramMessage` (opens a DM), never the profile link; email links use `emailLink(subject, body)`. Both live in `src/config/site.js`.
+- `.nav-cta` in `SiteHeader.vue` sits outside the `<nav>` so it stays visible when the menu collapses. Under 700px it floats bottom right and hides while the hero button is on screen (`composables/useHeroCta.js`) or the menu is open (the phone menu has its own message button), so two never show at once.
+- `ContactStrip.vue` closes all three pages. Emails open with `contact.emailBody` (short questions) already filled in.
+- A program's `mainFeatures` is how many benefits its card shows before "more benefits"; without it the card shows all.
 - `TrainerFacts.vue` repeats facts from the "about" copy in `content/coaching.*.json`; change both together (a test checks). The home `meta.description` repeats "100+" and "3+" too.
 - `ResultsPreview.vue` (home, under the facts) shows the first two photos in `transformations.json`, so keep that file ordered strongest first, plus the `progress-milestone` quote.
 - Each review has a `quote` that must be a verbatim part of its `text` (a test checks). Never edit clients' words, and don't caption a photo with a duration or result unless the client's own message says it.

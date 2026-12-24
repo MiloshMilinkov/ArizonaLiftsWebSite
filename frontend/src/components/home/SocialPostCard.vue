@@ -147,7 +147,7 @@ onBeforeUnmount(() => window.removeEventListener('message', onMessage))
   flex-direction: column;
   gap: 10px;
   flex: 1;
-  padding: 18px 20px 20px;
+  padding: 18px 20px 10px;
 }
 time {
   font-size: 0.72rem;
@@ -169,6 +169,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 44px;
   margin-top: auto;
   font-size: 0.85rem;
   font-weight: 600;

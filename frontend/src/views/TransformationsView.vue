@@ -6,17 +6,13 @@ import ClientComment from '@/components/transformations/ClientComment.vue'
 import comments from '@/content/testimonials.json'
 import stories from '@/content/transformations.json'
 const { t } = useI18n()
-// On its own page the section heading is the page's h1.
-defineProps({ standalone: Boolean })
 </script>
 
 <template>
   <section class="transformations" aria-labelledby="transformations-title">
     <div class="transformations__heading">
       <span class="eyebrow">{{ t('transformations.eyebrow') }}</span>
-      <component :is="standalone ? 'h1' : 'h2'" id="transformations-title">{{
-        t('transformations.title')
-      }}</component>
+      <h1 id="transformations-title">{{ t('transformations.title') }}</h1>
       <p>{{ t('transformations.description') }}</p>
     </div>
     <div class="transformations__grid">
@@ -25,18 +21,11 @@ defineProps({ standalone: Boolean })
     <section class="client-comments" aria-labelledby="client-comments-title">
       <div class="transformations__heading">
         <span class="eyebrow">{{ t('transformations.commentsEyebrow') }}</span>
-        <component :is="standalone ? 'h2' : 'h3'" id="client-comments-title">{{
-          t('transformations.commentsTitle')
-        }}</component>
+        <h2 id="client-comments-title">{{ t('transformations.commentsTitle') }}</h2>
         <p>{{ t('transformations.commentsDescription') }}</p>
       </div>
       <div class="client-comments__grid">
-        <ClientComment
-          v-for="comment in comments"
-          :key="comment.id"
-          :comment="comment"
-          :standalone="standalone"
-        />
+        <ClientComment v-for="comment in comments" :key="comment.id" :comment="comment" />
       </div>
     </section>
   </section>
@@ -56,16 +45,6 @@ defineProps({ standalone: Boolean })
 }
 .transformations__heading .eyebrow {
   justify-content: center;
-}
-#transformations-title:is(h2) {
-  font-size: clamp(2.8rem, 6vw, 5.5rem);
-  margin: 24px 0;
-  text-transform: uppercase;
-}
-@media (max-width: 700px) {
-  #transformations-title:is(h2) {
-    font-size: clamp(2rem, 10vw, 2.8rem);
-  }
 }
 .transformations__heading p {
   color: var(--muted);

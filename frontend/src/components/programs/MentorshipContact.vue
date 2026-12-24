@@ -27,7 +27,7 @@ const { t } = useI18n()
     </a>
     <a
       class="contact-email"
-      :href="emailLink(t('contact.emailSubject', { program: programName }))"
+      :href="emailLink(t('contact.emailSubject', { program: programName }), t('contact.emailBody'))"
       :aria-describedby="describedBy"
     >
       {{ t('contact.email') }}

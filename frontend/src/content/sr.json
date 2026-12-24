@@ -12,20 +12,21 @@
       "label": "Tvoja osnova za napredak",
       "description": "Personalizovan trening, plan ishrane i podrška kroz nedeljne provere napretka.",
       "features": [
-        "Analiza početnog stanja, ciljeva i mogućnosti",
         "Personalizovani plan treninga u aplikaciji",
-        "Video-prikaz svih vežbi",
-        "Provera tehnike putem snimaka tokom nedeljnih provera napretka",
         "Sedmodnevni personalizovani plan ishrane",
         "Praćenje napretka i redovni nedeljni check-in",
+        "Provera tehnike putem snimaka tokom nedeljnih provera napretka",
         "Prilagođavanje plana tokom nedeljnih provera, u skladu sa napretkom i obavezama",
+        "Video-prikaz svih vežbi",
+        "Analiza početnog stanja, ciljeva i mogućnosti",
         "Priručnik o ishrani i baza sa više od 100 recepata",
         "E-knjiga o ugljenim hidratima",
         "Wellness dnevnik"
       ],
       "suitedFor": "",
       "featured": false,
-      "type": "online"
+      "type": "online",
+      "mainFeatures": 4
     },
     {
       "id": "advanced",
@@ -51,14 +52,15 @@
       "description": "Sve pogodnosti Basic i Advanced paketa, uz jedan trening uživo.",
       "features": [
         "Sve što obuhvataju Basic i Advanced paketi",
+        "Jedan trening uživo",
         "Podrška putem poruka između nedeljnih provera napretka",
         "Praćenje navika u ishrani i konkretne smernice",
-        "Jedna individualna video-konsultacija mesečno u trajanju od 30 minuta — trening preko video-poziva ili stručno komentarisanje trenutnog stanja i napretka",
-        "Jedan trening uživo"
+        "Jedna individualna video-konsultacija mesečno u trajanju od 30 minuta — trening preko video-poziva ili stručno komentarisanje trenutnog stanja i napretka"
       ],
       "suitedFor": "",
       "featured": false,
-      "type": "online"
+      "type": "online",
+      "mainFeatures": 2
     },
     {
       "id": "personal-mentorship",

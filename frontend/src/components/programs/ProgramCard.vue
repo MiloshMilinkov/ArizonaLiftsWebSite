@@ -1,14 +1,19 @@
 <script setup>
-import { Dumbbell, Trophy, UserRound } from '@lucide/vue'
+import { ChevronDown, Dumbbell, Trophy, UserRound } from '@lucide/vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 import MentorshipContact from './MentorshipContact.vue'
 
-defineProps({ program: { type: Object, required: true }, topLevel: Boolean })
+const props = defineProps({ program: { type: Object, required: true }, topLevel: Boolean })
+// A package with `mainFeatures` shows that many and keeps the rest one tap away.
+const mainFeatures = computed(() => props.program.features.slice(0, props.program.mainFeatures))
+const moreFeatures = computed(() => props.program.features.slice(mainFeatures.value.length))
 </script>
 
 <template>
   <article
+    :id="program.id"
     class="mentorship-card"
     :class="{ 'mentorship-card--featured': program.featured }"
     :aria-labelledby="'program-' + program.id"
@@ -32,12 +37,26 @@ defineProps({ program: { type: Object, required: true }, topLevel: Boolean })
       /></span>
     </header>
     <p class="mentorship-card__description">{{ program.description }}</p>
-    <ul class="mentorship-card__features">
-      <li v-for="feature in program.features" :key="feature">
-        <span class="mentorship-card__check" aria-hidden="true">✓</span>
-        <span>{{ feature }}</span>
-      </li>
-    </ul>
+    <div class="mentorship-card__body">
+      <ul class="mentorship-card__features">
+        <li v-for="feature in mainFeatures" :key="feature">
+          <span class="mentorship-card__check" aria-hidden="true">✓</span>
+          <span>{{ feature }}</span>
+        </li>
+      </ul>
+      <details v-if="moreFeatures.length" class="mentorship-card__more">
+        <summary>
+          {{ t('programs.more', { count: moreFeatures.length }) }}
+          <ChevronDown class="ui-icon" aria-hidden="true" focusable="false" />
+        </summary>
+        <ul class="mentorship-card__features">
+          <li v-for="feature in moreFeatures" :key="feature">
+            <span class="mentorship-card__check" aria-hidden="true">✓</span>
+            <span>{{ feature }}</span>
+          </li>
+        </ul>
+      </details>
+    </div>
     <MentorshipContact
       :program-name="program.name"
       :described-by="'program-' + program.id"
@@ -56,6 +75,7 @@ defineProps({ program: { type: Object, required: true }, topLevel: Boolean })
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
+  scroll-margin-top: 140px;
 }
 .mentorship-card--featured {
   background: var(--rose);
@@ -99,23 +119,52 @@ defineProps({ program: { type: Object, required: true }, topLevel: Boolean })
   color: var(--muted);
   font-size: 1rem;
   line-height: 1.7;
-  margin: 24px 0;
-  padding-bottom: 24px;
+  margin: 20px 0;
+  padding-bottom: 20px;
   border-bottom: 1px solid var(--border);
+}
+.mentorship-card__body {
+  flex: 1;
+  margin-bottom: 28px;
 }
 .mentorship-card__features {
   list-style: none;
   padding: 0;
-  margin: 0 0 32px;
-  flex: 1;
+  margin: 0;
+}
+.mentorship-card__more summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  color: var(--accent-text);
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+.mentorship-card__more summary::-webkit-details-marker {
+  display: none;
+}
+.mentorship-card__more summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.mentorship-card__more .ui-icon {
+  transition: transform 0.18s;
+}
+.mentorship-card__more[open] .ui-icon {
+  transform: rotate(180deg);
+}
+.mentorship-card__more .mentorship-card__features {
+  padding-top: 6px;
 }
 .mentorship-card__features li {
   display: flex;
   align-items: start;
   gap: 12px;
   font-size: 1rem;
-  line-height: 1.75;
-  margin-bottom: 14px;
+  line-height: 1.6;
+  margin-bottom: 12px;
 }
 .mentorship-card__features li:last-child {
   margin-bottom: 0;

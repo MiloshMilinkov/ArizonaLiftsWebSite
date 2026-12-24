@@ -15,7 +15,8 @@ const quote = computed(() => milestone[locale.value] || milestone.en)
 </script>
 
 <template>
-  <section class="results" aria-labelledby="results-title">
+  <!-- The id keeps older links to /#transformations working. -->
+  <section id="transformations" class="results" aria-labelledby="results-title">
     <h2 id="results-title">{{ t('results.title') }}</h2>
     <div class="results__grid">
       <ul class="results__photos">
@@ -51,6 +52,7 @@ const quote = computed(() => milestone[locale.value] || milestone.en)
   max-width: 1600px;
   margin: 0 auto;
   padding: clamp(28px, 4vw, 56px) 6% 0;
+  scroll-margin-top: 120px;
 }
 h2 {
   font-size: clamp(2rem, 4vw, 3.4rem);

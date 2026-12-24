@@ -1,13 +1,13 @@
 <script setup>
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-const props = defineProps({ comment: { type: Object, required: true }, standalone: Boolean })
+const props = defineProps({ comment: { type: Object, required: true } })
 const { t, locale } = useI18n()
 const copy = computed(() => props.comment[locale.value] || props.comment.en)
 </script>
 <template>
   <article class="client-comment">
-    <component :is="standalone ? 'h3' : 'h4'">{{ copy.title }}</component>
+    <h3>{{ copy.title }}</h3>
     <blockquote>{{ copy.quote }}</blockquote>
     <details>
       <summary>{{ t('transformations.showOriginal') }}</summary>
@@ -33,8 +33,7 @@ const copy = computed(() => props.comment[locale.value] || props.comment.en)
   border: 1px solid var(--border);
   border-radius: 18px;
 }
-h3,
-h4 {
+h3 {
   font-size: 1.6rem;
   margin: 0 0 16px;
 }

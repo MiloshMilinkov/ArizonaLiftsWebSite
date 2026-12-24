@@ -39,7 +39,7 @@ onBeforeUnmount(() => {
       <RouterLink
         ref="cta"
         class="button primary hero-program-cta"
-        :to="{ name: 'home', params: localeParams(locale), hash: '#programs' }"
+        :to="{ name: 'programs', params: localeParams(locale) }"
         >{{ t('hero.program') }}
         <Dumbbell class="ui-icon" aria-hidden="true" focusable="false" /></RouterLink
       ><RouterLink

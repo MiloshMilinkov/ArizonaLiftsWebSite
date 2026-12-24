@@ -56,7 +56,6 @@
     "more": "Više od treninga.",
     "commitment": "Posvećenost",
     "you": "sebi.",
-    "explore": "Istraži načine treniranja",
     "loading": "Učitavanje uvoda…",
     "error": "Uvod trenutno nije dostupan."
   },
@@ -80,6 +79,10 @@
     "quoteSource": "Poruka klijentkinje",
     "all": "Pogledaj sve rezultate",
     "note": "Rezultati se razlikuju od osobe do osobe."
+  },
+  "packages": {
+    "title": "Izaberi svoj program",
+    "all": "Uporedi pakete"
   },
   "social": {
     "eyebrow": "PRATI ME",
@@ -115,7 +118,8 @@
     "for": "Kome je namenjeno?",
     "personalTitle": "Personalni treninzi uživo",
     "personalDescription": "Treniraj sa mnom uz plan prilagođen tvom iskustvu i ciljevima. Tokom personalnih treninga uživo usmeravam tvoju tehniku izvođenja vežbi i pomažem ti da stekneš sigurnost u treningu snage. Treniramo u Beogradu, na Novom Beogradu i u Zemunu, u teretani Gym Plus ili po dogovoru u drugoj teretani, na primer Mega Gym ili Iron Republic. Javi mi se da dogovorimo termin.",
-    "recommended": "Preporučeni izbor"
+    "recommended": "Preporučeni izbor",
+    "more": "Još {count} pogodnosti"
   },
   "contact": {
     "fit": "PRONAĐIMO TVOJ PRAVAC",
@@ -124,6 +128,7 @@
     "instagramMessage": "Pošalji poruku na Instagramu",
     "email": "Pošalji imejl",
     "emailSubject": "Upit za mentorstvo — {program}",
+    "emailBody": "Zdravo Kristina,\n\nMoj cilj: \nIskustvo sa treningom: \nGde treniram (grad, teretana ili kod kuće): \n\n",
     "generalSubject": "Upit za trening",
     "resultsTitle": "Hoćeš i ti da počneš?",
     "resultsText": "Napiši mi svoj cilj i gde sada treniraš. Zajedno biramo sledeći korak."

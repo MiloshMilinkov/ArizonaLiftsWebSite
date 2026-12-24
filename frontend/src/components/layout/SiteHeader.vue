@@ -1,13 +1,12 @@
 <script setup>
 import { MessageCircle } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
-import { localeParams } from '@/i18n/locale'
+import { localeParams, pages } from '@/i18n/locale'
 const { t, locale } = useI18n()
-import { computed, onMounted, onBeforeUnmount, ref, watch } from 'vue'
+import { onMounted, onBeforeUnmount, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import SiteBrand from './SiteBrand.vue'
 import LanguageSwitcher from './LanguageSwitcher.vue'
-import { activeSection } from '@/composables/useActiveSection'
 import { heroCtaVisible } from '@/composables/useHeroCta'
 import { contactLinks } from '@/config/site'
 
@@ -25,8 +24,6 @@ function closeOutside(event) {
 onMounted(() => document.addEventListener('pointerdown', closeOutside))
 onBeforeUnmount(() => document.removeEventListener('pointerdown', closeOutside))
 const route = useRoute()
-// Home tracks the section in view; the programs and transformations pages are their own section.
-const current = computed(() => (route.name === 'home' ? activeSection.value : route.name))
 watch(
   () => route.path,
   () => {
@@ -53,29 +50,26 @@ watch(
     </button>
     <nav @click="open = false" id="navigation" :class="{ open }" :aria-label="t('nav.label')">
       <RouterLink
-        v-for="section in ['home', 'programs', 'transformations']"
-        :key="section"
-        :to="{
-          name: 'home',
-          params: localeParams(locale),
-          hash: section === 'home' ? '' : '#' + section,
-        }"
-        custom
-        v-slot="{ href, navigate }"
+        v-for="page in pages"
+        :key="page"
+        class="nav-link"
+        :to="{ name: page, params: localeParams(locale) }"
+        >{{ t('nav.' + page) }}</RouterLink
       >
-        <a
-          :href="href"
-          @click="navigate"
-          :class="{ 'router-link-exact-active': current === section }"
-          :aria-current="current === section ? 'location' : undefined"
-          >{{ t('nav.' + section) }}</a
-        >
-      </RouterLink>
+      <!-- Phones only; wider screens keep .nav-cta in the header. -->
+      <a
+        class="button nav-message"
+        :href="contactLinks.instagramMessage"
+        target="_blank"
+        rel="noopener noreferrer"
+        >{{ t('contact.instagramMessage') }}
+        <MessageCircle class="ui-icon" aria-hidden="true" focusable="false"
+      /></a>
     </nav>
     <!-- Outside the nav, so it stays visible when the menu is collapsed; on phones it floats. -->
     <a
       class="nav-cta"
-      :class="{ 'nav-cta--waiting': route.name === 'home' && heroCtaVisible }"
+      :class="{ 'nav-cta--waiting': open || (route.name === 'home' && heroCtaVisible) }"
       :href="contactLinks.instagramMessage"
       target="_blank"
       rel="noopener noreferrer"
@@ -88,6 +82,9 @@ watch(
 </template>
 
 <style scoped>
+.nav-message {
+  display: none;
+}
 .burger {
   position: relative;
   display: block;
@@ -142,27 +139,41 @@ watch(
     flex-shrink: 0;
   }
   .header > nav {
-    gap: 8px;
-    max-height: calc(100dvh - 140px);
+    gap: 4px;
+    padding: 12px 3% 20px;
+    max-height: calc(100dvh - 100px);
     overflow-y: auto;
     border-radius: 0 0 16px 16px;
     box-shadow: 0 14px 22px #44303918;
   }
-  .header > nav > a {
+  .nav-link {
     display: flex;
     align-items: center;
-    min-height: 48px;
-    padding: 14px 16px;
+    min-height: 56px;
+    padding: 8px 16px;
     border: 0;
-    border-radius: 8px;
-    font-size: 1rem;
+    border-radius: 10px;
+    font-family: var(--font-heading);
+    font-size: 1.45rem;
+    line-height: 1.2;
   }
-  .header > nav > a.router-link-exact-active {
-    background: var(--rose);
-    font-weight: 700;
-  }
-  .header > nav > a:hover {
+  .nav-link:hover {
     background: var(--sand);
+  }
+  .nav-link.router-link-exact-active {
+    background: var(--rose);
+    color: var(--accent-text);
+  }
+}
+@media (max-width: 1100px) and (prefers-reduced-motion: no-preference) {
+  .header > nav.open {
+    animation: menu-open 160ms ease-out;
+  }
+}
+@keyframes menu-open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
   }
 }
 .nav-cta {
@@ -180,6 +191,19 @@ watch(
   display: none;
 }
 @media (max-width: 700px) {
+  .header > nav {
+    padding-inline: 6%;
+  }
+  .nav-message {
+    display: flex;
+    margin-top: 12px;
+    padding-inline: 15px;
+    background: var(--ink);
+    color: var(--on-dark);
+  }
+  .nav-message:hover {
+    background: var(--accent-text);
+  }
   .nav-cta__full {
     display: none;
   }
@@ -210,6 +234,12 @@ watch(
   }
   .nav-cta:hover {
     background: var(--accent-hover);
+  }
+}
+/* Lines the menu up with the logo and the menu button. */
+@media (max-width: 480px) {
+  .header > nav {
+    padding-inline: 12px;
   }
 }
 </style>

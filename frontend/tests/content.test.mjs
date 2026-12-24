@@ -51,9 +51,14 @@ test('packages, FAQ and disclaimer speak in the first person', () => {
   }
 })
 
-test('contact links open a message, and the email carries an escaped subject', () => {
+test('contact links open a message, and the email carries an escaped subject and questions', () => {
   assert.match(contactLinks.instagramMessage, /^https:\/\/ig\.me\/m\//)
-  assert.equal(emailLink('A & B?'), 'mailto:' + contactLinks.email + '?subject=A%20%26%20B%3F')
+  assert.equal(
+    emailLink('A & B?', 'Goal:\nWhere?'),
+    'mailto:' + contactLinks.email + '?subject=A%20%26%20B%3F&body=Goal%3A%0D%0AWhere%3F',
+  )
+  for (const locale of ['en', 'sr'])
+    assert.equal(readJson('locales/' + locale + '.json').contact.emailBody.match(/: \n/g).length, 3)
 })
 
 test('both languages preserve online and personal mentorship content', () => {
@@ -77,6 +82,11 @@ test('both languages preserve online and personal mentorship content', () => {
     )
     assert.equal(content.programs[2].features.length, 5)
     assert.ok(content.programs.every((p) => !Object.hasOwn(p, 'price')))
+    // Basic and Premium show their main benefits first and fold the rest.
+    assert.deepEqual(
+      content.programs.map((p) => p.mainFeatures),
+      [4, undefined, 2, undefined],
+    )
   }
 })
 

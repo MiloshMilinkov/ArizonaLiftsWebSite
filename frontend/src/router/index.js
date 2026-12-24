@@ -1,7 +1,8 @@
 import { createRouter } from 'vue-router'
-import JourneyView from '@/views/JourneyView.vue'
-import SectionPage from '@/views/SectionPage.vue'
+import HomeView from '@/views/HomeView.vue'
 import NotFoundView from '@/views/NotFoundView.vue'
+import ProgramsView from '@/views/ProgramsView.vue'
+import TransformationsView from '@/views/TransformationsView.vue'
 import { routeLocale } from '@/i18n/locale'
 
 const routes = [
@@ -14,20 +15,12 @@ const routes = [
       hash: to.hash,
     }),
   },
-  // Home scrolls through every section; the nav links to them as /#programs.
-  { path: '/:locale(en)?', name: 'home', component: JourneyView },
-  // Programs and transformations also get a page of their own, so search engines can rank them.
-  {
-    path: '/:locale(en)?/programs',
-    name: 'programs',
-    component: SectionPage,
-    props: { section: 'programs' },
-  },
+  { path: '/:locale(en)?', name: 'home', component: HomeView },
+  { path: '/:locale(en)?/programs', name: 'programs', component: ProgramsView },
   {
     path: '/:locale(en)?/transformations',
     name: 'transformations',
-    component: SectionPage,
-    props: { section: 'transformations' },
+    component: TransformationsView,
   },
   { path: '/:locale(en)?/:pathMatch(.*)*', name: 'notFound', component: NotFoundView },
 ]
@@ -35,9 +28,9 @@ const routes = [
 function scrollBehavior(to, from, savedPosition) {
   if (savedPosition) return savedPosition
   if (from.name && routeLocale(to.params) !== routeLocale(from.params)) return false
-  const id = to.hash.slice(1) || (to.name === 'home' && from.name ? 'home' : '')
+  const id = to.hash.slice(1)
   if (!id) return { top: 0 }
-  // Wait until the initial app mount has rendered the shared sections.
+  // Wait until the page has rendered the section.
   return new Promise((resolve) =>
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
@@ -48,8 +41,9 @@ function scrollBehavior(to, from, savedPosition) {
         resolve({
           el: target,
           top: headerHeight + 20,
+          // Glide only within a page; a new page opens in place.
           behavior:
-            from.name && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            from.name === to.name && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
               ? 'smooth'
               : 'auto',
         })

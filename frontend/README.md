@@ -10,14 +10,14 @@ Vue 3 with Composition API, Vue Router, Vue I18n, and Vite. This is a static sit
 src/
   assets/           Hero images, shared styles, and design tokens
   components/       Home, layout, programs, transformations, and common components
-  composables/      Localized content, active section, and hero button state
+  composables/      Localized content and hero button state
   config/           Contact and social links, social posts, slideshow, site origin
   content/          Profile, packages, coaching copy, client photos and messages
   i18n/             Language registration and localized paths
   locales/          English/Serbian UI translations
   router/           Locale-aware routes
   seo/              Page metadata and structured data
-  views/            JourneyView (home), SectionPage (programs, transformations), NotFoundView
+  views/            HomeView, ProgramsView, TransformationsView, NotFoundView
   App.vue           Application shell
   main.js           Browser entry; hydrates the prerendered page
   entry-server.js   Entry for the prerender build
@@ -42,7 +42,7 @@ Serbian is the default and lives at the bare URLs (/, /programs, /transformation
 
 Add numbered photos under assets/images/hero. Photos rotate every five seconds, pause on mouse hover, with the pause button, or when the tab is hidden, and respect reduced-motion preferences. Failed images are skipped. Images fill a stable frame with cropping. Changing photos requires a production rebuild.
 
-MentorshipContact shows an Instagram DM button with an email link below it. The email subject uses the selected package and language. Messages are sent by the visitor's external app, never by this website.
+MentorshipContact shows an Instagram DM button with an email link below it. The email subject uses the selected package and language, and its body starts with a few short questions. Messages are sent by the visitor's external app, never by this website.
 
 ## Commands and hosting
 

@@ -29,6 +29,7 @@ pnpm is not on PATH on this machine; npm works the same.
 ## Rules
 
 - Copy speaks as Kristina, in the first person, except metadata, alt text and the two intro texts that name her for search (a test checks packages, FAQ and disclaimer).
+- The site is for women, like Kristina's Instagram bio: titles, descriptions, the hero line, the programs heading, the intro and "about" copy say "za žene" / "for women" (a test checks), and so do the share images. Never "samo za žene" (only), and never the bio's kilos-in-months promise: the site promises no fixed result or deadline.
 - Every UI string goes in both `locales/en.json` and `locales/sr.json` with identical keys (a test enforces this).
 - Program IDs and types must match across languages; prices are intentionally omitted.
 - No runtime secrets or server services.
@@ -42,6 +43,8 @@ pnpm is not on PATH on this machine; npm works the same.
 - `TrainerFacts.vue` repeats facts from the "about" copy in `content/coaching.*.json`; change both together (a test checks). The home `meta.description` repeats "100+" and "3+" too.
 - `ResultsPreview.vue` (home, under the facts) shows the first two photos in `transformations.json`, so keep that file ordered strongest first, plus the `progress-milestone` quote.
 - Each review has a `quote` that must be a verbatim part of its `text` (a test checks). Never edit clients' words, and don't caption a photo with a duration or result unless the client's own message says it.
+- `/transformations` mixes photos and messages (`content/clientCards.js`). A photo shares a card with a message only if it names it in `comment` in `transformations.json`, which means both came from the same client. The "over 20 kg" message stays right after that shared card, so it can't pass for another photo's caption (a test checks both).
+- The column breaks in `TransformationsView.vue` are fixed (`:nth-child`), so cards don't jump when a message opens. After adding or removing cards, move the breaks until the columns are about equally long.
 
 ## Social feed section
 
@@ -62,7 +65,7 @@ Updating a post: change its entry, add `public/images/social/ig-<id>.webp` or `t
 ## SEO
 
 - Every page is prerendered: `build/prerender.js` replaces `index.html`'s `<!-- seo-head -->` block with that page's title, description, canonical, hreflang, Open Graph (share images `public/og-image-sr.jpg` and `og-image-en.jpg`, text included; `og-image.jpg` is only the Person photo in the JSON-LD) and JSON-LD (`headHtml` in `src/seo/metadata.js`, `src/seo/structuredData.js`: WebSite, WebPage, Person with credential and `sameAs`, two Services in Serbia), and puts the rendered app in `#app`. Output: `index.html`, `programs.html`, `transformations.html`, `en.html`, `en/programs.html`, `en/transformations.html`. Cloudflare Pages serves `/en` from `en.html`. Unknown paths get the prerendered `404.html` or `en/404.html` with status 404. Serbian pages also preload the latin-ext fonts (š, đ, č, ć, ž).
-- The hero slogan carries `data-nosnippet`, so Google's preview text doesn't open with it; the line above it says what Kristina does and where. The tab icon (`favicon.svg`, `favicon.ico`, `favicon-96.png`) and `apple-touch-icon.png` are the same dumbbell: change all four together and keep the file names.
+- The hero slogan carries `data-nosnippet`, so Google's preview text doesn't open with it; the line above it says what Kristina does, for whom and where. The tab icon (`favicon.svg`, `favicon.ico`, `favicon-96.png`) and `apple-touch-icon.png` are the same dumbbell: change all four together and keep the file names.
 - `main.js` hydrates when `#app` has content (`createSSRApp`) and does a plain mount on the dev server. Code that reads `window` or `document` belongs in `onMounted`. Text that can differ between build and visit (the year, formatted dates) gets `data-allow-mismatch="text"`. `<Teleport to="body">` output goes at the start of `<body>`, because Vue hydrates it from there.
 - To debug a hydration mismatch, temporarily add `define: { __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'true' }` to `vite.config.js`, then build and read the console.
 - At runtime `applyMetadata` updates title, description, canonical and hreflang after client-side navigation. Per-page copy lives in `locales/*.json` `meta` (`home`/`description`, `programs`/`programsDescription`, `transformations`/`transformationsDescription`); tests cap titles at 60 characters and descriptions at 160.

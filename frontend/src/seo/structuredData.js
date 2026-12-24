@@ -11,12 +11,12 @@ const copy = {
     knowsAbout: ['Trening snage', 'Mršavljenje', 'Online trening', 'Personalni trening'],
     credential: 'Licenca fitnes trenera',
     online: {
-      name: 'Online trening sa personalnim trenerom',
+      name: 'Online trening za žene sa personalnim trenerom',
       description:
         'Personalizovan plan treninga i ishrane u aplikaciji, provera tehnike putem snimaka i nedeljno praćenje napretka.',
     },
     personal: {
-      name: 'Personalni treninzi uživo',
+      name: 'Personalni treninzi za žene uživo',
       description:
         'Treninzi uživo sa Kristinom, uz plan prilagođen iskustvu i ciljevima i vođenje kroz tehniku vežbi.',
     },
@@ -31,12 +31,12 @@ const copy = {
     ],
     credential: 'Licensed fitness trainer',
     online: {
-      name: 'Online fitness coaching',
+      name: 'Online fitness coaching for women',
       description:
         'A personalized training and nutrition plan in an app, video technique reviews and weekly progress check-ins.',
     },
     personal: {
-      name: 'In-person personal training',
+      name: 'In-person personal training for women',
       description:
         'Training sessions with Kristina, with a plan built around your experience and goals and hands-on technique coaching.',
     },

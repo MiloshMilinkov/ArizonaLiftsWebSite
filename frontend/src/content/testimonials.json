@@ -51,6 +51,23 @@
     "height": 1046
   },
   {
+    "id": "progress-milestone",
+    "en": {
+      "title": "A personal progress milestone",
+      "quote": "86.1 — we have slowed down, but officially over 20 kg in total!",
+      "text": "86.1 — we have slowed down, but officially over 20 kg in total! And just to add, I do not know how, since I ate EVERYTHING this week.\n\nThe attached weight-trend chart shows 0.8 lost in 7 days, 4.5 in 30 days, 17.1 in 90 days, and 20.3 all time."
+    },
+    "sr": {
+      "title": "Lični uspeh i napredak",
+      "quote": "86,1 - usporili ali zvanicno preko 20kg ukupno :)",
+      "text": "86,1 - usporili ali zvanicno preko 20kg ukupno :) I samo da dodam ne znam kako kad sam jela ove nedelje SVE.\n\nPriloženi grafikon promene težine prikazuje: 0,8 izgubljeno za 7 dana, 4,5 za 30 dana, 17,1 za 90 dana i 20,3 ukupno."
+    },
+    "source": "WhatsApp Image 2026-09-08 at 12.21.41 AM.jpeg",
+    "image": "/images/transformations/comment-progress-milestone.webp",
+    "width": 1000,
+    "height": 746
+  },
+  {
     "id": "technique-progress",
     "en": {
       "title": "Technique that makes a difference",
@@ -100,23 +117,6 @@
     "image": "/images/transformations/comment-video-feedback.webp",
     "width": 980,
     "height": 1223
-  },
-  {
-    "id": "progress-milestone",
-    "en": {
-      "title": "A personal progress milestone",
-      "quote": "86.1 — we have slowed down, but officially over 20 kg in total!",
-      "text": "86.1 — we have slowed down, but officially over 20 kg in total! And just to add, I do not know how, since I ate EVERYTHING this week.\n\nThe attached weight-trend chart shows 0.8 lost in 7 days, 4.5 in 30 days, 17.1 in 90 days, and 20.3 all time."
-    },
-    "sr": {
-      "title": "Lični uspeh i napredak",
-      "quote": "86,1 - usporili ali zvanicno preko 20kg ukupno :)",
-      "text": "86,1 - usporili ali zvanicno preko 20kg ukupno :) I samo da dodam ne znam kako kad sam jela ove nedelje SVE.\n\nPriloženi grafikon promene težine prikazuje: 0,8 izgubljeno za 7 dana, 4,5 za 30 dana, 17,1 za 90 dana i 20,3 ukupno."
-    },
-    "source": "WhatsApp Image 2026-09-08 at 12.21.41 AM.jpeg",
-    "image": "/images/transformations/comment-progress-milestone.webp",
-    "width": 1000,
-    "height": 746
   },
   {
     "id": "first-month",

@@ -3,9 +3,11 @@ import { useI18n } from 'vue-i18n'
 import ContactStrip from '@/components/common/ContactStrip.vue'
 import TransformationCard from '@/components/transformations/TransformationCard.vue'
 import ClientComment from '@/components/transformations/ClientComment.vue'
+import { clientCards } from '@/content/clientCards'
 import comments from '@/content/testimonials.json'
-import stories from '@/content/transformations.json'
+import photos from '@/content/transformations.json'
 const { t } = useI18n()
+const cards = clientCards(photos, comments)
 </script>
 
 <template>
@@ -14,20 +16,14 @@ const { t } = useI18n()
       <span class="eyebrow">{{ t('transformations.eyebrow') }}</span>
       <h1 id="transformations-title">{{ t('transformations.title') }}</h1>
       <p>{{ t('transformations.description') }}</p>
+      <p class="transformations__note">{{ t('transformations.note') }} {{ t('results.note') }}</p>
     </div>
-    <div class="transformations__grid">
-      <TransformationCard v-for="story in stories" :key="story.id" :story="story" />
+    <div class="transformations__cards">
+      <template v-for="{ photo, comment } in cards" :key="(photo || comment).id">
+        <ClientComment v-if="comment" :comment="comment" :photo="photo" />
+        <TransformationCard v-else :story="photo" />
+      </template>
     </div>
-    <section class="client-comments" aria-labelledby="client-comments-title">
-      <div class="transformations__heading">
-        <span class="eyebrow">{{ t('transformations.commentsEyebrow') }}</span>
-        <h2 id="client-comments-title">{{ t('transformations.commentsTitle') }}</h2>
-        <p>{{ t('transformations.commentsDescription') }}</p>
-      </div>
-      <div class="client-comments__grid">
-        <ClientComment v-for="comment in comments" :key="comment.id" :comment="comment" />
-      </div>
-    </section>
   </section>
   <ContactStrip :title="t('contact.resultsTitle')" :text="t('contact.resultsText')" />
 </template>
@@ -47,39 +43,37 @@ const { t } = useI18n()
   justify-content: center;
 }
 .transformations__heading p {
+  margin-top: 16px;
   color: var(--muted);
   line-height: 1.8;
 }
-.transformations__grid {
-  columns: 3;
-  column-gap: 24px;
+.transformations__heading .transformations__note {
+  margin-top: 8px;
+  font-size: 0.9rem;
+}
+.transformations__cards {
   max-width: 1120px;
   margin: auto;
 }
-.client-comments {
-  margin-top: clamp(56px, 8vw, 100px);
-  padding-top: 56px;
-  border-top: 1px solid var(--border);
-}
-#client-comments-title {
-  font-size: clamp(2.4rem, 5vw, 4rem);
-  margin: 24px 0;
-}
-.client-comments__grid {
-  columns: 2;
-  column-gap: 24px;
-  max-width: 1000px;
-  margin: auto;
-}
-@media (max-width: 1000px) {
-  .transformations__grid {
-    columns: 2;
+/* The fixed breaks keep every card in its column when a message opens. Move them when cards are
+   added, so the columns stay about as long as each other. */
+@media (min-width: 1001px) {
+  .transformations__cards {
+    columns: 3;
+    column-gap: 24px;
+  }
+  .transformations__cards > :nth-child(7),
+  .transformations__cards > :nth-child(12) {
+    break-before: column;
   }
 }
-@media (max-width: 600px) {
-  .transformations__grid,
-  .client-comments__grid {
-    columns: 1;
+@media (min-width: 601px) and (max-width: 1000px) {
+  .transformations__cards {
+    columns: 2;
+    column-gap: 24px;
+  }
+  .transformations__cards > :nth-child(10) {
+    break-before: column;
   }
 }
 </style>

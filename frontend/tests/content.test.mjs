@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { getSiteContent } from '../src/content/index.js'
+import { clientCards } from '../src/content/clientCards.js'
 import { contactLinks, emailLink } from '../src/config/site.js'
 
 const readJson = (path) => JSON.parse(readFileSync(new URL('../src/' + path, import.meta.url)))
@@ -15,6 +16,58 @@ test('every client quote is a verbatim part of the full message', () => {
       assert.ok(title && quote, comment.id)
       assert.ok(text.includes(quote), comment.id + ' ' + locale)
     }
+})
+
+test('the transformations page mixes every photo and message, each shown once', () => {
+  const photos = readJson('content/transformations.json')
+  const comments = readJson('content/testimonials.json')
+  const cards = clientCards(photos, comments)
+  const ids = (items) => items.map((item) => item.id)
+  assert.deepEqual(ids(cards.flatMap(({ photo }) => photo || [])), ids(photos))
+  assert.deepEqual(ids(cards.flatMap(({ comment }) => comment || [])).sort(), ids(comments).sort())
+  // Only a photo and a message from the same client may share a card.
+  const shared = cards.filter(({ photo, comment }) => photo && comment)
+  assert.deepEqual(
+    shared.map(({ photo, comment }) => [photo.id, comment.id]),
+    [['transformation-5', 'first-month']],
+  )
+  // "Over 20 kg" follows that card, so it can't pass for the caption of someone else's photo.
+  assert.equal(cards[cards.indexOf(shared[0]) + 1].comment.id, 'progress-milestone')
+})
+
+test('client cards alternate and keep whatever is left over', () => {
+  const order = (photos, messages) =>
+    clientCards(
+      photos,
+      messages.map((id) => ({ id })),
+    ).map(({ photo, comment }) => [photo?.id, comment?.id].filter(Boolean).join('+'))
+  const [one, two] = [{ id: 'p1' }, { id: 'p2' }]
+  assert.deepEqual(order([one, two], ['a']), ['p1', 'a', 'p2'])
+  assert.deepEqual(order([one], ['a', 'b', 'c']), ['p1', 'a', 'b', 'c'])
+  assert.deepEqual(order([one, { ...two, comment: 'a' }], ['a', 'b']), ['p1', 'b', 'p2+a'])
+})
+
+test('titles, headings and intro copy say the training is for women', () => {
+  for (const [locale, women] of [
+    ['sr', / žen(e|a|ama)\b/],
+    ['en', /\bwomen\b/i],
+  ]) {
+    const { hero, meta, programs, transformations } = readJson('locales/' + locale + '.json')
+    const copy = {
+      title: meta.home,
+      description: meta.description,
+      programsTitle: meta.programs,
+      programsDescription: meta.programsDescription,
+      transformationsDescription: meta.transformationsDescription,
+      hero: hero.eyebrow,
+      programsHeading: programs.goals + ' ' + programs.forward,
+      inPerson: programs.personalDescription,
+      transformationsIntro: transformations.description,
+      intro: getSiteContent(locale).profile.description,
+      about: readJson('content/coaching.' + locale + '.json').about[0],
+    }
+    for (const [name, text] of Object.entries(copy)) assert.match(text, women, locale + ' ' + name)
+  }
 })
 
 test('trainer facts match the about copy', () => {

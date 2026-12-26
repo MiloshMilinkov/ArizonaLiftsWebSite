@@ -1,7 +1,8 @@
 <script setup>
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-const props = defineProps({ story: { type: Object, required: true } })
+// `eager` is for a photo that is on screen when the page opens.
+const props = defineProps({ story: { type: Object, required: true }, eager: Boolean })
 const { locale } = useI18n()
 const copy = computed(() => props.story[locale.value] || props.story.en)
 </script>
@@ -12,7 +13,8 @@ const copy = computed(() => props.story[locale.value] || props.story.en)
       :width="story.width"
       :height="story.height"
       :alt="copy.alt"
-      loading="lazy"
+      :loading="eager ? 'eager' : 'lazy'"
+      :fetchpriority="eager ? 'high' : undefined"
       decoding="async"
     />
   </div>

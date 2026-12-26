@@ -19,9 +19,9 @@ const cards = clientCards(photos, comments)
       <p class="transformations__note">{{ t('transformations.note') }} {{ t('results.note') }}</p>
     </div>
     <div class="transformations__cards">
-      <template v-for="{ photo, comment } in cards" :key="(photo || comment).id">
+      <template v-for="({ photo, comment }, index) in cards" :key="(photo || comment).id">
         <ClientComment v-if="comment" :comment="comment" :photo="photo" />
-        <TransformationCard v-else :story="photo" />
+        <TransformationCard v-else :story="photo" :eager="index === 0" />
       </template>
     </div>
   </section>

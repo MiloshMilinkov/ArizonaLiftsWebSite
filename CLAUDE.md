@@ -21,7 +21,7 @@ pnpm is not on PATH on this machine; npm works the same.
 - `src/router/index.js` and `src/i18n/index.js` export factories, used by `main.js` (browser) and `entry-server.js` (prerender).
 - Global `nav` CSS is scoped to `.header nav`. Any other `<nav>` (like the footer's) would otherwise become the mobile drop-down.
 - `src/components/{home,layout,programs,transformations,common}` — PascalCase components, scoped styles.
-- `src/config/site.js` — social and contact links. `src/config/socialPosts.js` — the 3 Instagram + 3 TikTok posts shown in the home "Latest" section.
+- `src/config/site.js` — social and contact links. `src/config/socialPosts.js` — the three posts in the home social section.
 - `src/content/*.json` — profile, programs, coaching copy per language. `src/locales/{en,sr}.json` — UI strings.
 - `src/assets/styles/tokens.css` — colour tokens; headings Anton, body DM Sans.
 - `frontend/README.md` has more detail on content and language rules.
@@ -40,7 +40,7 @@ pnpm is not on PATH on this machine; npm works the same.
 - `.nav-cta` in `SiteHeader.vue` sits outside the `<nav>` so it stays visible when the menu collapses. Under 700px it floats bottom right and hides while the hero button is on screen (`composables/useHeroCta.js`) or the menu is open (the phone menu has its own message button), so two never show at once.
 - `ContactStrip.vue` closes all three pages. Emails open with `contact.emailBody` (short questions) already filled in.
 - A program's `mainFeatures` is how many benefits its card shows before "more benefits"; without it the card shows all.
-- `TrainerFacts.vue` repeats facts from the "about" copy in `content/coaching.*.json`; change both together (a test checks). The home `meta.description` repeats "100+" and "3+" too.
+- `TrainerFacts.vue` repeats facts from the "about" copy in `content/coaching.*.json`; change both together (a test checks). The home `meta.description` repeats "100+" and "3+" too. `CoachingGuide.vue` shows the first two "about" paragraphs and folds the rest.
 - `ResultsPreview.vue` (home, under the facts) shows the first two photos in `transformations.json`, so keep that file ordered strongest first, plus the `progress-milestone` quote.
 - Each review has a `quote` that must be a verbatim part of its `text` (a test checks). Never edit clients' words, and don't caption a photo with a duration or result unless the client's own message says it.
 - `/transformations` mixes photos and messages (`content/clientCards.js`). A photo shares a card with a message only if it names it in `comment` in `transformations.json`, which means both came from the same client. The "over 20 kg" message stays right after that shared card, so it can't pass for another photo's caption (a test checks both).
@@ -48,11 +48,11 @@ pnpm is not on PATH on this machine; npm works the same.
 
 ## Social feed section
 
-`SocialFeed.vue` + `SocialPostCard.vue` show posts from `config/socialPosts.js` (id, date, short caption without hashtags). They are hand-picked, never fetched: Instagram has no tokenless API for an account's latest posts. Each card is a self-hosted cover + caption text; the Instagram/TikTok iframe loads only on click (no third-party requests, cookies or layout shift on page load). `tests/social.test.mjs` checks the data, posters and locale keys.
+`SocialFeed.vue` + `SocialPostCard.vue` show three posts from `config/socialPosts.js` (platform, id, date, short caption without hashtags). They are hand-picked, never fetched: Instagram has no tokenless API for an account's latest posts. Each card is a self-hosted cover + caption text; the Instagram/TikTok iframe loads only on click (no third-party requests, cookies or layout shift on page load). `tests/social.test.mjs` checks the data, posters and locale keys.
 
 Updating a post: change its entry, add `public/images/social/ig-<id>.webp` or `tt-<id>.webp` (540x960 WebP, ~25-60 KB), run `npm test`.
 
-- The section shows the year's most-viewed posts, most viewed first, and never the same video on both platforms (a test compares captions). Skip covers that show other people's names or comments.
+- The section shows the year's three most-viewed posts across both platforms, most viewed first, and never the same video twice (a test compares captions). When a post is replaced, delete its cover. Skip covers that show other people's names or comments.
 - View counts logged out: Instagram's `/arizonalifts/reels/` grid shows views on each tile but stops at 12 reels (login wall). The TikTok embed page JSON has `playCount` for its ~11 recent videos. The full tiktok.com profile shows a slider CAPTCHA, which the user must solve; for older posts ask the user to sign in or solve it in the Browser pane.
 - TikTok photo carousels (cover URL contains `photomode`) have 4:5 covers: fit them whole over a blurred fill instead of cropping to 9:16, or the headline gets cut. TikTok's oEmbed confirms they play in `/player/v1/`.
 

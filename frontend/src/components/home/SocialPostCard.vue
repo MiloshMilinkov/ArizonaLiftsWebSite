@@ -2,13 +2,12 @@
 import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
 import { ArrowUpRight, Play } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
+import { socialPlatforms } from '@/config/socialPosts'
 
 // Shows a self-hosted cover, caption and date; the third-party player (and its scripts and
 // cookies) loads only when the visitor presses play.
-const props = defineProps({
-  platform: { type: Object, required: true },
-  post: { type: Object, required: true },
-})
+const props = defineProps({ post: { type: Object, required: true } })
+const platform = socialPlatforms[props.post.platform]
 const { t, locale } = useI18n()
 const playing = ref(false)
 const frame = ref(null)
@@ -53,7 +52,7 @@ onBeforeUnmount(() => window.removeEventListener('message', onMessage))
       class="social-post__media"
       :src="platform.embed(post.id)"
       :style="frameHeight ? { height: frameHeight + 'px' } : null"
-      :title="t('social.playerTitle.' + platform.key)"
+      :title="t('social.playerTitle.' + post.platform)"
       scrolling="no"
       allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
       allowfullscreen
@@ -62,7 +61,7 @@ onBeforeUnmount(() => window.removeEventListener('message', onMessage))
       v-else
       type="button"
       class="social-post__poster"
-      :aria-label="t('social.play.' + platform.key)"
+      :aria-label="t('social.play.' + post.platform)"
       :aria-describedby="captionId"
       @click="play"
     >
@@ -86,7 +85,7 @@ onBeforeUnmount(() => window.removeEventListener('message', onMessage))
         target="_blank"
         rel="noopener noreferrer"
         :aria-describedby="captionId"
-        >{{ t('social.viewOn.' + platform.key) }}
+        >{{ t('social.viewOn.' + post.platform) }}
         <ArrowUpRight class="ui-icon" aria-hidden="true" focusable="false"
       /></a>
     </div>

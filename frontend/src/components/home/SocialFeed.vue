@@ -2,15 +2,10 @@
 import { ArrowUpRight } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
 import { socialLinks } from '@/config/site'
-import { socialPlatforms } from '@/config/socialPosts'
+import { socialPosts } from '@/config/socialPosts'
 import SocialPostCard from './SocialPostCard.vue'
 
 const { t } = useI18n()
-const platforms = Object.entries(socialPlatforms).map(([key, platform]) => ({
-  key,
-  ...platform,
-  profile: socialLinks[key],
-}))
 </script>
 
 <template>
@@ -21,41 +16,36 @@ const platforms = Object.entries(socialPlatforms).map(([key, platform]) => ({
       >
       <h2 id="social-title">{{ t('social.title') }}</h2>
       <p>{{ t('social.description') }}</p>
-    </header>
-
-    <div
-      v-for="platform in platforms"
-      :key="platform.key"
-      class="social-feed__platform"
-      :aria-labelledby="'social-' + platform.key"
-    >
-      <div class="social-feed__label">
-        <h3 :id="'social-' + platform.key">{{ platform.name }}</h3>
-        <span class="social-feed__handle">@arizonalifts</span>
-        <a :href="platform.profile" target="_blank" rel="noopener noreferrer"
-          >{{ t('social.follow.' + platform.key) }}
+      <div class="social-feed__follow">
+        <a
+          v-for="(profile, platform) in socialLinks"
+          :key="platform"
+          :href="profile"
+          target="_blank"
+          rel="noopener noreferrer"
+          >{{ t('social.follow.' + platform) }}
           <ArrowUpRight class="ui-icon" aria-hidden="true" focusable="false"
         /></a>
       </div>
-      <ul class="social-feed__posts">
-        <li v-for="post in platform.posts" :key="post.id">
-          <SocialPostCard :platform="platform" :post="post" />
-        </li>
-      </ul>
-    </div>
+    </header>
+    <ul class="social-feed__posts">
+      <li v-for="post in socialPosts" :key="post.id">
+        <SocialPostCard :post="post" />
+      </li>
+    </ul>
   </section>
 </template>
 
 <style scoped>
 .social-feed {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(0, 2.6fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 56px);
   max-width: 1400px;
   margin: 0 auto 64px;
   padding: clamp(40px, 6vw, 80px) 6%;
   scroll-margin-top: 120px;
-}
-.social-feed__intro {
-  max-width: 640px;
-  margin-bottom: clamp(28px, 4vw, 48px);
 }
 h2 {
   font-size: clamp(2rem, 4vw, 3.4rem);
@@ -65,39 +55,18 @@ h2 {
   color: var(--muted);
   line-height: 1.8;
 }
-.social-feed__platform {
-  display: grid;
-  grid-template-columns: minmax(180px, 1fr) minmax(0, 3.4fr);
-  gap: clamp(24px, 3vw, 40px);
-  padding-top: 28px;
-  border-top: 1px solid var(--border);
-}
-.social-feed__platform + .social-feed__platform {
-  margin-top: clamp(40px, 5vw, 64px);
-}
-.social-feed__label {
+.social-feed__follow {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
 }
-h3 {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-weight: 400;
-  font-size: clamp(1.8rem, 2.6vw, 2.4rem);
-  letter-spacing: 0.02em;
-}
-.social-feed__handle {
-  font-size: 0.9rem;
-  color: var(--accent-text);
-}
-.social-feed__label a {
+.social-feed__follow a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: 14px;
-  padding: 12px 18px;
+  min-height: 44px;
+  padding: 0 18px;
   border-radius: 10px;
   background: var(--ink);
   color: var(--on-dark);
@@ -105,7 +74,7 @@ h3 {
   font-weight: 600;
   transition: transform 0.18s;
 }
-.social-feed__label a:hover {
+.social-feed__follow a:hover {
   transform: translateY(-2px);
 }
 .social-feed__posts {
@@ -120,21 +89,12 @@ h3 {
   min-width: 0;
 }
 @media (max-width: 1000px) {
-  .social-feed__platform {
-    grid-template-columns: 1fr;
-  }
-  .social-feed__label {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: baseline;
-    column-gap: 12px;
-  }
-  .social-feed__label a {
-    margin: 0 0 0 auto;
+  .social-feed {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 850px) {
-  /* Swipeable row instead of six tall cards stacked on a phone. */
+  /* Swipeable row instead of three tall cards stacked on a phone. */
   .social-feed__posts {
     display: flex;
     gap: 16px;
@@ -147,8 +107,21 @@ h3 {
     scroll-snap-align: start;
   }
 }
+@media (max-width: 480px) {
+  /* Both buttons fit on one row. */
+  .social-feed__follow {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .social-feed__follow a {
+    flex: 1;
+    justify-content: center;
+    padding: 0 8px;
+    text-align: center;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .social-feed__label a {
+  .social-feed__follow a {
     transition: none;
   }
 }

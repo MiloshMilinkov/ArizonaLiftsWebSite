@@ -5,9 +5,9 @@ The page mixes photos and client messages: after each photo comes the next messa
 - Edit transformations.json to add or reorder gallery images. Each item has a unique id, an image path, and en/sr alt text. Add `comment` with a message id only when that message came from the client in the photo; the two then share a card.
 - Edit testimonials.json to add or reorder comments. Each item has a unique id, screenshot image path, source filename, and en/sr title, quote and text. The card shows the quote, a verbatim part of the text; the full text and the screenshot open on click. English text is a translation of the original message. Transcriptions omit decorative emojis.
 - Store files in frontend/public/images/transformations and reference them with /images/transformations/filename.
-- Save images as WebP, at most 1000px wide (quality ~80 for photos, ~85 for message screenshots), and set `width`/`height` to the file's real pixel size so the layout doesn't shift.
+- Save images as WebP: photos at most 800px wide (quality ~72, ideally under 70 KB), message screenshots at most 1000px (quality ~85). Set `width`/`height` to the file's real pixel size so the layout doesn't shift.
 - Order transformations.json strongest first: the first two photos also appear near the top of home.
-- Photos and screenshots are shown at their full aspect ratio (the home preview crops to a square). Gallery and comment images load lazily.
+- Photos and screenshots are shown at their full aspect ratio (the home preview crops to a square). Gallery and comment images load lazily, except the first photo, which is on screen when the page opens.
 - After adding or removing cards, move the column breaks in `TransformationsView.vue` so the columns stay about equally long.
 
 The six gallery files are from the supplied images to use folder. The four selected comments come from IMG_2624.jpeg, IMG_7212.jpeg, IMG_0862.jpeg, and IMG_8906.jpeg. Their headings are editorial summaries. Comments are not assigned to particular gallery photos.
